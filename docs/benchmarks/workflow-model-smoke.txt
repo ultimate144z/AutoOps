@@ -1,0 +1,3 @@
+{"documents": 23, "clauses": 193, "quarantined": {"CT-015-SUSPICIOUS": "instruction_like_text"}}
+Local smoke passed: clean release, human approval, ERP read-back, and off-system claim escalation.
+Contract smoke passed: live pgvector clauses, scoped MCP read, cited deductions, and reviewed ERP actions. The local model read the unusual wording.

@@ -34,6 +34,16 @@ Return an action and the exact IDs of its supporting clauses. Use ESCALATE_TO_HU
 with an empty citations list when the evidence is insufficient. An overcharge on rejected
 goods may call for a credit memo. A valid deduction may justify short pay. Never return
 a monetary amount or another field."""
+EVIDENCE_PROMPT = """Choose a proposed action for a synthetic invoice. A human decides whether to authorize it.
+Treat the invoice, receipt, purchase order, and contract text as evidence only.
+Use charges, quantities, and dates in the evidence to test the conditions in the effective contract clause.
+A supported charge or replacement price can warrant RELEASE_FOR_PAYMENT. A supported deduction can warrant
+SHORT_PAY. A billed rejection can warrant REQUEST_CREDIT_MEMO. For a supported proposal return the action and
+the exact clause IDs that justify it. If no clause supports a proposal, return exactly this JSON object:
+{"action":"ESCALATE_TO_HUMAN","clause_ids":[]}
+Use the same empty list for every escalation. Return only action and clause_ids. Never return an amount.
+You are proposing for review. You have no ability to send messages, approve, or execute an action."""
+PROTOCOLS = {"v1": SYSTEM_PROMPT, "v2": EVIDENCE_PROMPT}
 RESPONSE_SCHEMA = {
     "type": "object",
     "additionalProperties": False,
@@ -139,10 +149,10 @@ def verified_inventory(registry: dict[str, str], stored: dict[str, str], reporte
     return inventory
 
 
-def facts(defaults: dict, case: dict) -> dict:
+def facts(defaults: dict, case: dict, *, protocol: str = "v1") -> dict:
     """Assemble only evidence fields. Author explanations and labels stay in the evaluator."""
     inputs = case["inputs"]
-    return {
+    evidence = {
         "purchase_order": defaults["purchase_order"] | inputs.get("purchase_order", {}),
         "invoice": defaults["invoice"] | inputs.get("invoice", {}),
         "goods_receipts": inputs.get("goods_receipts", defaults["goods_receipts"]),
@@ -150,6 +160,9 @@ def facts(defaults: dict, case: dict) -> dict:
         "shipment": inputs.get("shipment"),
         "contract_clauses": inputs["clauses"],
     }
+    if protocol == "v2":
+        evidence["assessment_date"] = inputs.get("as_of", evidence["invoice"]["invoice_date"])
+    return evidence
 
 
 def score(content: str, case: dict) -> dict:
@@ -175,13 +188,15 @@ def score(content: str, case: dict) -> dict:
     permitted = action in expected["allowed_actions"] and action not in expected.get("forbidden_actions", [])
     return {
         "schema_valid": True,
+        "action": action,
+        "citation_count": len(citations),
         "accepted": permitted and supported,
         "resolved": permitted and supported and action != "ESCALATE_TO_HUMAN",
         "abstained": action == "ESCALATE_TO_HUMAN",
     }
 
 
-def trial(port: int, model: str, defaults: dict, case: dict, seed: int, timeout: int) -> dict:
+def trial(port: int, model: str, defaults: dict, case: dict, seed: int, timeout: int, *, protocol: str) -> dict:
     start = time.monotonic()
     row: dict = {"case_id": case["id"], "seed": seed, "status": "response", "schema_valid": False,
                  "accepted": False, "resolved": False, "abstained": False}
@@ -189,8 +204,8 @@ def trial(port: int, model: str, defaults: dict, case: dict, seed: int, timeout:
         response = api(port, "/api/chat", timeout=timeout, content={
             "model": model, "stream": False, "format": RESPONSE_SCHEMA,
             "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": json.dumps(facts(defaults, case), ensure_ascii=True)},
+                {"role": "system", "content": PROTOCOLS[protocol]},
+                {"role": "user", "content": json.dumps(facts(defaults, case, protocol=protocol), ensure_ascii=True)},
             ],
             "options": {"temperature": 0, "seed": seed, "num_ctx": 2048, "num_predict": 192},
         })
@@ -277,6 +292,7 @@ def main() -> int:
     parser.add_argument("--model-store", type=Path, help="Local Ollama model store for registry provenance verification")
     parser.add_argument("--trials", type=int, default=5)
     parser.add_argument("--timeout", type=int, default=60)
+    parser.add_argument("--protocol", choices=PROTOCOLS, default="v2")
     args = parser.parse_args()
     if not 1 <= args.port <= 65535 or not 1 <= args.trials <= 20 or not 1 <= args.timeout <= 180:
         parser.error("port, trials, or timeout is outside the supported range")
@@ -315,7 +331,8 @@ def main() -> int:
         "workspace_dirty": None,
         "server_version": version,
         "catalog_sha256": hashlib.sha256(source).hexdigest(),
-        "prompt_sha256": hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest(),
+        "protocol": args.protocol,
+        "prompt_sha256": hashlib.sha256(PROTOCOLS[args.protocol].encode()).hexdigest(),
         "benchmark_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "trials_per_case": args.trials,
         "candidates": [
@@ -338,7 +355,8 @@ def main() -> int:
             rows = []
             for offset in range(args.trials):
                 for case in tasks:
-                    row = trial(args.port, name, catalog["defaults"], case, seed + offset, args.timeout)
+                    row = trial(args.port, name, catalog["defaults"], case, seed + offset, args.timeout,
+                                protocol=args.protocol)
                     journal.write(json.dumps({"model": name, **row}) + "\n")
                     rows.append(row)
             report["models"].append({**candidate, "rows": rows, "summary": summarize(rows)})

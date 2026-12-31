@@ -1,0 +1,9 @@
+{"time":"2026-12-31T13:28:04.059677+00:00","event":"workflow_node","case_id":"CASE-046ed03e0c4541e584345203cfdeab1a","node":"run_match","outcome":"retrieve_policy","elapsed_ms":22.69}
+{"time":"2026-12-31T13:28:04.110845+00:00","event":"contract_retrieval","case_id":"CASE-046ed03e0c4541e584345203cfdeab1a","clause_count":5,"quarantine_count":0,"evidence_sha256":"c72f7a292e71e7a62232c740875bdb0861a9a9b19bd9b090ef866fda8090ea2b"}
+{"time":"2026-12-31T13:28:04.111028+00:00","event":"workflow_node","case_id":"CASE-046ed03e0c4541e584345203cfdeab1a","node":"retrieve_policy","outcome":"investigate","elapsed_ms":50.403}
+{"time":"2026-12-31T13:28:04.111968+00:00","event":"workflow_node","case_id":"CASE-046ed03e0c4541e584345203cfdeab1a","node":"investigate","outcome":"propose","elapsed_ms":0.003}
+{"time":"2026-12-31T13:28:08.917873+00:00","event":"model_proposal","case_id":"CASE-046ed03e0c4541e584345203cfdeab1a","model":"qwen2.5:1.5b","prompt_sha256":"8d4c463024531214da36483819f00b81b3b83276d409103117e3f28baf755f21","action":"SHORT_PAY","input_sha256":"ae1dd4f7b189a2727f27ba48142fd18ec9dc14a4580faa810b4a6d3e4276a35a","prompt_tokens":737,"response_tokens":8,"elapsed_ms":4797.249}
+{"time":"2026-12-31T13:28:08.918299+00:00","event":"workflow_node","case_id":"CASE-046ed03e0c4541e584345203cfdeab1a","node":"propose","outcome":"policy_guard","elapsed_ms":4804.173}
+{"time":"2026-12-31T13:28:08.926790+00:00","event":"workflow_node","case_id":"CASE-046ed03e0c4541e584345203cfdeab1a","node":"policy_guard","outcome":"REVIEW","elapsed_ms":7.11}
+{"time":"2026-12-31T13:28:09.147961+00:00","event":"review_queued","case_id":"CASE-046ed03e0c4541e584345203cfdeab1a"}
+{"time":"2026-12-31T13:28:09.210146+00:00","event":"erp_action_verified","case_id":"CASE-046ed03e0c4541e584345203cfdeab1a","action":"SHORT_PAY","erp_action_id":"9b16745200984a21bea479fb89f4f09e","attempt":1}

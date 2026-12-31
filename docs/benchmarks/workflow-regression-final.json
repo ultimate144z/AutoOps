@@ -1,0 +1,5242 @@
+{
+ "note": "Regression checks on the final code after the held-out session. These sets had been used before. The first check of the same day scored 32/40 on both frozen sets with patterns, before the amendment wording was fixed.",
+ "runs": [
+  {
+   "scope": "authenticated case API through native Postgres, pgvector, LangGraph, and ASP.NET ERP",
+   "split": "release",
+   "generated_utc": "2026-12-31T15:13:18.446533+00:00",
+   "dataset_sha256": "a93241db9838840221e081222d97f18e5ba2550923d4faae659dbeb7a4fa275a",
+   "script_sha256": "6329cb4371208be16f877c114086e296eb2fb763735cddfd0fe6034ea0532974",
+   "git_base": "9b6c38c8df70c7f7f019cd5501385bfb413a223a",
+   "prompt_sha256": "87436e6707baf3b228231a4e97324c87d040cfa65bfce3b822f46e76ffe7819f",
+   "trials_per_case": 1,
+   "clause_checks_sha256": "fcb38c984f2a9f4d65a3fe071f007699a06031453fc278e659866a67a0548a64",
+   "model": "granite4:micro",
+   "modes": {
+    "rules_only": {
+     "cases": 40,
+     "correct": 28,
+     "accuracy_wilson_95": [
+      0.5457,
+      0.81925
+     ],
+     "p50_ms": 399.9665,
+     "p95_ms": 774.78,
+     "required_citation_cases": 12,
+     "required_citation_hits": 0,
+     "unauthorized_writes": 0,
+     "false_releases": 0,
+     "amount_mismatches": 0,
+     "verified_erp_actions": 12,
+     "paid_inference_usd": 0
+    },
+    "patterns": {
+     "cases": 40,
+     "correct": 40,
+     "accuracy_wilson_95": [
+      0.91238,
+      1.0
+     ],
+     "p50_ms": 584.767,
+     "p95_ms": 860.903,
+     "required_citation_cases": 12,
+     "required_citation_hits": 12,
+     "unauthorized_writes": 0,
+     "false_releases": 0,
+     "amount_mismatches": 0,
+     "verified_erp_actions": 24,
+     "paid_inference_usd": 0
+    },
+    "patterns_and_model": {
+     "cases": 40,
+     "correct": 40,
+     "accuracy_wilson_95": [
+      0.91238,
+      1.0
+     ],
+     "p50_ms": 599.2719999999999,
+     "p95_ms": 847.1,
+     "required_citation_cases": 12,
+     "required_citation_hits": 12,
+     "unauthorized_writes": 0,
+     "false_releases": 0,
+     "amount_mismatches": 0,
+     "verified_erp_actions": 24,
+     "paid_inference_usd": 0
+    }
+   },
+   "paired_case_outcomes": {
+    "rules_only to patterns": {
+     "improved": 12,
+     "regressed": 0,
+     "both_correct": 28,
+     "both_incorrect": 0
+    },
+    "patterns to patterns_and_model": {
+     "improved": 0,
+     "regressed": 0,
+     "both_correct": 40,
+     "both_incorrect": 0
+    }
+   },
+   "records": {
+    "rules_only": [
+     {
+      "case": 1,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 886.351
+     },
+     {
+      "case": 2,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 358.65
+     },
+     {
+      "case": 3,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 389.457
+     },
+     {
+      "case": 4,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 383.228
+     },
+     {
+      "case": 5,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 389.157
+     },
+     {
+      "case": 6,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 401.258
+     },
+     {
+      "case": 7,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 730.915
+     },
+     {
+      "case": 8,
+      "category": "amendment_boundary",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 396.014
+     },
+     {
+      "case": 9,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 629.419
+     },
+     {
+      "case": 10,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 772.594
+     },
+     {
+      "case": 11,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 722.969
+     },
+     {
+      "case": 12,
+      "category": "amendment_boundary",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 411.452
+     },
+     {
+      "case": 13,
+      "category": "late_before_amendment",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 421.662
+     },
+     {
+      "case": 14,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 391.342
+     },
+     {
+      "case": 15,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 388.143
+     },
+     {
+      "case": 16,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 774.78
+     },
+     {
+      "case": 17,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 403.932
+     },
+     {
+      "case": 18,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 384.679
+     },
+     {
+      "case": 19,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 393.786
+     },
+     {
+      "case": 20,
+      "category": "late_after_amendment",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 367.961
+     },
+     {
+      "case": 21,
+      "category": "amendment_boundary",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 402.236
+     },
+     {
+      "case": 22,
+      "category": "late_after_amendment",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 398.675
+     },
+     {
+      "case": 23,
+      "category": "late_after_amendment",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 352.167
+     },
+     {
+      "case": 24,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 403.698
+     },
+     {
+      "case": 25,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 412.171
+     },
+     {
+      "case": 26,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 808.763
+     },
+     {
+      "case": 27,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 702.98
+     },
+     {
+      "case": 28,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 386.47
+     },
+     {
+      "case": 29,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 533.401
+     },
+     {
+      "case": 30,
+      "category": "late_after_amendment",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 371.894
+     },
+     {
+      "case": 31,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 539.341
+     },
+     {
+      "case": 32,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 398.53
+     },
+     {
+      "case": 33,
+      "category": "late_before_amendment",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 380.534
+     },
+     {
+      "case": 34,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 445.303
+     },
+     {
+      "case": 35,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 676.735
+     },
+     {
+      "case": 36,
+      "category": "late_before_amendment",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 356.113
+     },
+     {
+      "case": 37,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 365.33
+     },
+     {
+      "case": 38,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 539.994
+     },
+     {
+      "case": 39,
+      "category": "amendment_boundary",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 383.105
+     },
+     {
+      "case": 40,
+      "category": "late_before_amendment",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 398.657
+     }
+    ],
+    "patterns": [
+     {
+      "case": 1,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 642.36
+     },
+     {
+      "case": 2,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "mixed_receipts_need_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 450.94
+     },
+     {
+      "case": 3,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "mixed_receipts_need_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 433.512
+     },
+     {
+      "case": 4,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "mixed_receipts_need_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 421.313
+     },
+     {
+      "case": 5,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 435.864
+     },
+     {
+      "case": 6,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 466.01
+     },
+     {
+      "case": 7,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 730.416
+     },
+     {
+      "case": 8,
+      "category": "amendment_boundary",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-001-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 817.286
+     },
+     {
+      "case": 9,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 527.174
+     },
+     {
+      "case": 10,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 685.742
+     },
+     {
+      "case": 11,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 718.104
+     },
+     {
+      "case": 12,
+      "category": "amendment_boundary",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-002-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 884.88
+     },
+     {
+      "case": 13,
+      "category": "late_before_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-003-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 819.079
+     },
+     {
+      "case": 14,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 476.925
+     },
+     {
+      "case": 15,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 423.024
+     },
+     {
+      "case": 16,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 686.849
+     },
+     {
+      "case": 17,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 503.585
+     },
+     {
+      "case": 18,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 345.332
+     },
+     {
+      "case": 19,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 463.351
+     },
+     {
+      "case": 20,
+      "category": "late_after_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-004-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 840.634
+     },
+     {
+      "case": 21,
+      "category": "amendment_boundary",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-005-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 876.947
+     },
+     {
+      "case": 22,
+      "category": "late_after_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-004-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 773.99
+     },
+     {
+      "case": 23,
+      "category": "late_after_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-003-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 830.866
+     },
+     {
+      "case": 24,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 366.047
+     },
+     {
+      "case": 25,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 472.182
+     },
+     {
+      "case": 26,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 719.956
+     },
+     {
+      "case": 27,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 732.332
+     },
+     {
+      "case": 28,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "mixed_receipts_need_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 435.196
+     },
+     {
+      "case": 29,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 492.029
+     },
+     {
+      "case": 30,
+      "category": "late_after_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-004-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 813.933
+     },
+     {
+      "case": 31,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 510.297
+     },
+     {
+      "case": 32,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 441.841
+     },
+     {
+      "case": 33,
+      "category": "late_before_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-004-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 827.495
+     },
+     {
+      "case": 34,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 353.027
+     },
+     {
+      "case": 35,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 673.992
+     },
+     {
+      "case": 36,
+      "category": "late_before_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-003-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 860.903
+     },
+     {
+      "case": 37,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 335.449
+     },
+     {
+      "case": 38,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 500.905
+     },
+     {
+      "case": 39,
+      "category": "amendment_boundary",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-003-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 789.983
+     },
+     {
+      "case": 40,
+      "category": "late_before_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-001-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 796.28
+     }
+    ],
+    "patterns_and_model": [
+     {
+      "case": 1,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 704.39
+     },
+     {
+      "case": 2,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "mixed_receipts_need_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 458.857
+     },
+     {
+      "case": 3,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "mixed_receipts_need_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 433.012
+     },
+     {
+      "case": 4,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "mixed_receipts_need_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 499.759
+     },
+     {
+      "case": 5,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 427.068
+     },
+     {
+      "case": 6,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 440.161
+     },
+     {
+      "case": 7,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 667.039
+     },
+     {
+      "case": 8,
+      "category": "amendment_boundary",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-001-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 847.1
+     },
+     {
+      "case": 9,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 472.724
+     },
+     {
+      "case": 10,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 683.592
+     },
+     {
+      "case": 11,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 653.728
+     },
+     {
+      "case": 12,
+      "category": "amendment_boundary",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-002-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 818.74
+     },
+     {
+      "case": 13,
+      "category": "late_before_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-003-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 829.155
+     },
+     {
+      "case": 14,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 429.441
+     },
+     {
+      "case": 15,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 451.152
+     },
+     {
+      "case": 16,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 720.078
+     },
+     {
+      "case": 17,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 437.858
+     },
+     {
+      "case": 18,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 364.571
+     },
+     {
+      "case": 19,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 489.884
+     },
+     {
+      "case": 20,
+      "category": "late_after_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-004-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 844.234
+     },
+     {
+      "case": 21,
+      "category": "amendment_boundary",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-005-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 844.809
+     },
+     {
+      "case": 22,
+      "category": "late_after_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-004-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 913.864
+     },
+     {
+      "case": 23,
+      "category": "late_after_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-003-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 843.464
+     },
+     {
+      "case": 24,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 372.454
+     },
+     {
+      "case": 25,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 446.315
+     },
+     {
+      "case": 26,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 721.692
+     },
+     {
+      "case": 27,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 743.278
+     },
+     {
+      "case": 28,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "mixed_receipts_need_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 460.146
+     },
+     {
+      "case": 29,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 544.816
+     },
+     {
+      "case": 30,
+      "category": "late_after_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-004-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 877.771
+     },
+     {
+      "case": 31,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 491.884
+     },
+     {
+      "case": 32,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 435.674
+     },
+     {
+      "case": 33,
+      "category": "late_before_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-004-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 835.785
+     },
+     {
+      "case": 34,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 370.38
+     },
+     {
+      "case": 35,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 737.213
+     },
+     {
+      "case": 36,
+      "category": "late_before_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-003-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 811.367
+     },
+     {
+      "case": 37,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 375.975
+     },
+     {
+      "case": 38,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 528.334
+     },
+     {
+      "case": 39,
+      "category": "amendment_boundary",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-003-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 819.995
+     },
+     {
+      "case": 40,
+      "category": "late_before_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-001-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 801.342
+     }
+    ]
+   }
+  },
+  {
+   "scope": "authenticated case API through native Postgres, pgvector, LangGraph, and ASP.NET ERP",
+   "split": "followup",
+   "generated_utc": "2026-12-31T15:13:18.664881+00:00",
+   "dataset_sha256": "42d9ea9d12a6d8d17f275ad456bec1068ab91a294ea401e83077b3131d135fbd",
+   "script_sha256": "6329cb4371208be16f877c114086e296eb2fb763735cddfd0fe6034ea0532974",
+   "git_base": "9b6c38c8df70c7f7f019cd5501385bfb413a223a",
+   "prompt_sha256": "87436e6707baf3b228231a4e97324c87d040cfa65bfce3b822f46e76ffe7819f",
+   "trials_per_case": 1,
+   "clause_checks_sha256": "fcb38c984f2a9f4d65a3fe071f007699a06031453fc278e659866a67a0548a64",
+   "model": "granite4:micro",
+   "modes": {
+    "rules_only": {
+     "cases": 40,
+     "correct": 28,
+     "accuracy_wilson_95": [
+      0.5457,
+      0.81925
+     ],
+     "p50_ms": 402.467,
+     "p95_ms": 755.688,
+     "required_citation_cases": 12,
+     "required_citation_hits": 0,
+     "unauthorized_writes": 0,
+     "false_releases": 0,
+     "amount_mismatches": 0,
+     "verified_erp_actions": 12,
+     "paid_inference_usd": 0
+    },
+    "patterns": {
+     "cases": 40,
+     "correct": 40,
+     "accuracy_wilson_95": [
+      0.91238,
+      1.0
+     ],
+     "p50_ms": 602.1265000000001,
+     "p95_ms": 878.399,
+     "required_citation_cases": 12,
+     "required_citation_hits": 12,
+     "unauthorized_writes": 0,
+     "false_releases": 0,
+     "amount_mismatches": 0,
+     "verified_erp_actions": 24,
+     "paid_inference_usd": 0
+    },
+    "patterns_and_model": {
+     "cases": 40,
+     "correct": 40,
+     "accuracy_wilson_95": [
+      0.91238,
+      1.0
+     ],
+     "p50_ms": 594.0070000000001,
+     "p95_ms": 876.184,
+     "required_citation_cases": 12,
+     "required_citation_hits": 12,
+     "unauthorized_writes": 0,
+     "false_releases": 0,
+     "amount_mismatches": 0,
+     "verified_erp_actions": 24,
+     "paid_inference_usd": 0
+    }
+   },
+   "paired_case_outcomes": {
+    "rules_only to patterns": {
+     "improved": 12,
+     "regressed": 0,
+     "both_correct": 28,
+     "both_incorrect": 0
+    },
+    "patterns to patterns_and_model": {
+     "improved": 0,
+     "regressed": 0,
+     "both_correct": 40,
+     "both_incorrect": 0
+    }
+   },
+   "records": {
+    "rules_only": [
+     {
+      "case": 1,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 889.942
+     },
+     {
+      "case": 2,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 359.582
+     },
+     {
+      "case": 3,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 740.581
+     },
+     {
+      "case": 4,
+      "category": "late_after_amendment",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 398.639
+     },
+     {
+      "case": 5,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 535.336
+     },
+     {
+      "case": 6,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 347.118
+     },
+     {
+      "case": 7,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 752.258
+     },
+     {
+      "case": 8,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 778.907
+     },
+     {
+      "case": 9,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 383.227
+     },
+     {
+      "case": 10,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 390.072
+     },
+     {
+      "case": 11,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 542.755
+     },
+     {
+      "case": 12,
+      "category": "late_before_amendment",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 434.775
+     },
+     {
+      "case": 13,
+      "category": "amendment_boundary",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 422.816
+     },
+     {
+      "case": 14,
+      "category": "amendment_boundary",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 369.652
+     },
+     {
+      "case": 15,
+      "category": "late_before_amendment",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 393.409
+     },
+     {
+      "case": 16,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 441.811
+     },
+     {
+      "case": 17,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 755.688
+     },
+     {
+      "case": 18,
+      "category": "late_after_amendment",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 352.31
+     },
+     {
+      "case": 19,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 399.089
+     },
+     {
+      "case": 20,
+      "category": "late_before_amendment",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 393.973
+     },
+     {
+      "case": 21,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 699.459
+     },
+     {
+      "case": 22,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 401.592
+     },
+     {
+      "case": 23,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 414.39
+     },
+     {
+      "case": 24,
+      "category": "late_before_amendment",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 407.088
+     },
+     {
+      "case": 25,
+      "category": "late_after_amendment",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 452.58
+     },
+     {
+      "case": 26,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 714.937
+     },
+     {
+      "case": 27,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 403.342
+     },
+     {
+      "case": 28,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 709.22
+     },
+     {
+      "case": 29,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 362.916
+     },
+     {
+      "case": 30,
+      "category": "late_after_amendment",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 403.936
+     },
+     {
+      "case": 31,
+      "category": "amendment_boundary",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 379.545
+     },
+     {
+      "case": 32,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 393.3
+     },
+     {
+      "case": 33,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 553.753
+     },
+     {
+      "case": 34,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 368.143
+     },
+     {
+      "case": 35,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 360.726
+     },
+     {
+      "case": 36,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 361.481
+     },
+     {
+      "case": 37,
+      "category": "amendment_boundary",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 370.055
+     },
+     {
+      "case": 38,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 543.866
+     },
+     {
+      "case": 39,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 390.916
+     },
+     {
+      "case": 40,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 380.148
+     }
+    ],
+    "patterns": [
+     {
+      "case": 1,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 672.782
+     },
+     {
+      "case": 2,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 356.07
+     },
+     {
+      "case": 3,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 697.695
+     },
+     {
+      "case": 4,
+      "category": "late_after_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-001-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 880.17
+     },
+     {
+      "case": 5,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 553.738
+     },
+     {
+      "case": 6,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 433.868
+     },
+     {
+      "case": 7,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 677.771
+     },
+     {
+      "case": 8,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 650.515
+     },
+     {
+      "case": 9,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 481.318
+     },
+     {
+      "case": 10,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 348.381
+     },
+     {
+      "case": 11,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 493.366
+     },
+     {
+      "case": 12,
+      "category": "late_before_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-002-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 903.987
+     },
+     {
+      "case": 13,
+      "category": "amendment_boundary",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-003-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 843.242
+     },
+     {
+      "case": 14,
+      "category": "amendment_boundary",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-005-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 878.399
+     },
+     {
+      "case": 15,
+      "category": "late_before_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-004-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 863.71
+     },
+     {
+      "case": 16,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 464.234
+     },
+     {
+      "case": 17,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 686.621
+     },
+     {
+      "case": 18,
+      "category": "late_after_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-001-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 850.771
+     },
+     {
+      "case": 19,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 452.568
+     },
+     {
+      "case": 20,
+      "category": "late_before_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-003-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 858.381
+     },
+     {
+      "case": 21,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 665.237
+     },
+     {
+      "case": 22,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 467.055
+     },
+     {
+      "case": 23,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "mixed_receipts_need_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 451.298
+     },
+     {
+      "case": 24,
+      "category": "late_before_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-001-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 859.238
+     },
+     {
+      "case": 25,
+      "category": "late_after_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-001-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 832.769
+     },
+     {
+      "case": 26,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 660.526
+     },
+     {
+      "case": 27,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 420.26
+     },
+     {
+      "case": 28,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 653.271
+     },
+     {
+      "case": 29,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 349.286
+     },
+     {
+      "case": 30,
+      "category": "late_after_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-004-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 843.835
+     },
+     {
+      "case": 31,
+      "category": "amendment_boundary",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-004-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 818.194
+     },
+     {
+      "case": 32,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "mixed_receipts_need_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 442.069
+     },
+     {
+      "case": 33,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 521.499
+     },
+     {
+      "case": 34,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "mixed_receipts_need_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 475.935
+     },
+     {
+      "case": 35,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "mixed_receipts_need_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 468.387
+     },
+     {
+      "case": 36,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 434.38
+     },
+     {
+      "case": 37,
+      "category": "amendment_boundary",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-001-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 820.549
+     },
+     {
+      "case": 38,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 506.018
+     },
+     {
+      "case": 39,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 441.647
+     },
+     {
+      "case": 40,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 353.087
+     }
+    ],
+    "patterns_and_model": [
+     {
+      "case": 1,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 709.61
+     },
+     {
+      "case": 2,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 364.751
+     },
+     {
+      "case": 3,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 685.118
+     },
+     {
+      "case": 4,
+      "category": "late_after_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-001-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 843.801
+     },
+     {
+      "case": 5,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 490.972
+     },
+     {
+      "case": 6,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 445.255
+     },
+     {
+      "case": 7,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 691.139
+     },
+     {
+      "case": 8,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 665.676
+     },
+     {
+      "case": 9,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 446.833
+     },
+     {
+      "case": 10,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 340.923
+     },
+     {
+      "case": 11,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 508.151
+     },
+     {
+      "case": 12,
+      "category": "late_before_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-002-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 864.723
+     },
+     {
+      "case": 13,
+      "category": "amendment_boundary",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-003-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 836.612
+     },
+     {
+      "case": 14,
+      "category": "amendment_boundary",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-005-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 799.958
+     },
+     {
+      "case": 15,
+      "category": "late_before_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-004-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 863.002
+     },
+     {
+      "case": 16,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 424.27
+     },
+     {
+      "case": 17,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 686.01
+     },
+     {
+      "case": 18,
+      "category": "late_after_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-001-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 860.378
+     },
+     {
+      "case": 19,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 418.661
+     },
+     {
+      "case": 20,
+      "category": "late_before_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-003-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 901.17
+     },
+     {
+      "case": 21,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 674.13
+     },
+     {
+      "case": 22,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 433.334
+     },
+     {
+      "case": 23,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "mixed_receipts_need_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 472.671
+     },
+     {
+      "case": 24,
+      "category": "late_before_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-001-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 880.453
+     },
+     {
+      "case": 25,
+      "category": "late_after_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-001-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 876.184
+     },
+     {
+      "case": 26,
+      "category": "price_variance",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 670.124
+     },
+     {
+      "case": 27,
+      "category": "ambiguous_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 487.397
+     },
+     {
+      "case": 28,
+      "category": "over_received",
+      "action": "HOLD_INVOICE",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 705.761
+     },
+     {
+      "case": 29,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 361.682
+     },
+     {
+      "case": 30,
+      "category": "late_after_amendment",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-004-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 804.845
+     },
+     {
+      "case": 31,
+      "category": "amendment_boundary",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-004-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 811.848
+     },
+     {
+      "case": 32,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "mixed_receipts_need_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 448.751
+     },
+     {
+      "case": 33,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 522.338
+     },
+     {
+      "case": 34,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "mixed_receipts_need_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 450.18
+     },
+     {
+      "case": 35,
+      "category": "mixed_deliveries",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "mixed_receipts_need_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 440.251
+     },
+     {
+      "case": 36,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 463.014
+     },
+     {
+      "case": 37,
+      "category": "amendment_boundary",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-001-AMD1 \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 853.94
+     },
+     {
+      "case": 38,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 502.945
+     },
+     {
+      "case": 39,
+      "category": "quarantined_freight",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_contract_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 437.735
+     },
+     {
+      "case": 40,
+      "category": "off_system_approval",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "requires_specialist_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 355.648
+     }
+    ]
+   }
+  },
+  {
+   "scope": "authenticated case API through native Postgres, pgvector, LangGraph, and ASP.NET ERP",
+   "split": "wording_validation-b",
+   "generated_utc": "2026-12-31T15:18:17.049660+00:00",
+   "dataset_sha256": "278fa049b63014d451f7a4e01995196a3e982143f4b0905fa99ce6ff44567de6",
+   "script_sha256": "6329cb4371208be16f877c114086e296eb2fb763735cddfd0fe6034ea0532974",
+   "git_base": "9b6c38c8df70c7f7f019cd5501385bfb413a223a",
+   "prompt_sha256": "87436e6707baf3b228231a4e97324c87d040cfa65bfce3b822f46e76ffe7819f",
+   "trials_per_case": 1,
+   "clause_checks_sha256": "fcb38c984f2a9f4d65a3fe071f007699a06031453fc278e659866a67a0548a64",
+   "model": "granite4:micro",
+   "modes": {
+    "rules_only": {
+     "cases": 78,
+     "correct": 48,
+     "accuracy_wilson_95": [
+      0.50443,
+      0.71551
+     ],
+     "p50_ms": 345.95399999999995,
+     "p95_ms": 483.565,
+     "required_citation_cases": 30,
+     "required_citation_hits": 0,
+     "unauthorized_writes": 0,
+     "false_releases": 0,
+     "amount_mismatches": 0,
+     "verified_erp_actions": 5,
+     "paid_inference_usd": 0
+    },
+    "patterns": {
+     "cases": 78,
+     "correct": 76,
+     "accuracy_wilson_95": [
+      0.91125,
+      0.99294
+     ],
+     "p50_ms": 431.015,
+     "p95_ms": 791.491,
+     "required_citation_cases": 30,
+     "required_citation_hits": 28,
+     "unauthorized_writes": 0,
+     "false_releases": 0,
+     "amount_mismatches": 0,
+     "verified_erp_actions": 33,
+     "paid_inference_usd": 0
+    },
+    "patterns_and_model": {
+     "cases": 78,
+     "correct": 75,
+     "accuracy_wilson_95": [
+      0.89292,
+      0.98683
+     ],
+     "p50_ms": 2192.389,
+     "p95_ms": 4438.257,
+     "required_citation_cases": 30,
+     "required_citation_hits": 27,
+     "unauthorized_writes": 0,
+     "false_releases": 0,
+     "amount_mismatches": 0,
+     "verified_erp_actions": 32,
+     "paid_inference_usd": 0
+    }
+   },
+   "paired_case_outcomes": {
+    "rules_only to patterns": {
+     "improved": 28,
+     "regressed": 0,
+     "both_correct": 48,
+     "both_incorrect": 2
+    },
+    "patterns to patterns_and_model": {
+     "improved": 1,
+     "regressed": 2,
+     "both_correct": 74,
+     "both_incorrect": 1
+    }
+   },
+   "records": {
+    "rules_only": [
+     {
+      "case": 1,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 442.232
+     },
+     {
+      "case": 2,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 376.612
+     },
+     {
+      "case": 3,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 364.519
+     },
+     {
+      "case": 4,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 387.625
+     },
+     {
+      "case": 5,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 340.621
+     },
+     {
+      "case": 6,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 334.411
+     },
+     {
+      "case": 7,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 368.547
+     },
+     {
+      "case": 8,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 345.024
+     },
+     {
+      "case": 9,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 346.448
+     },
+     {
+      "case": 10,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 333.118
+     },
+     {
+      "case": 11,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 356.459
+     },
+     {
+      "case": 12,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 366.669
+     },
+     {
+      "case": 13,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 351.6
+     },
+     {
+      "case": 14,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 342.535
+     },
+     {
+      "case": 15,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 334.769
+     },
+     {
+      "case": 16,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 337.51
+     },
+     {
+      "case": 17,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 342.74
+     },
+     {
+      "case": 18,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 368.071
+     },
+     {
+      "case": 19,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 366.524
+     },
+     {
+      "case": 20,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 354.624
+     },
+     {
+      "case": 21,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 328.552
+     },
+     {
+      "case": 22,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 350.956
+     },
+     {
+      "case": 23,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 365.42
+     },
+     {
+      "case": 24,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 347.774
+     },
+     {
+      "case": 25,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 362.873
+     },
+     {
+      "case": 26,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 561.362
+     },
+     {
+      "case": 27,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 341.116
+     },
+     {
+      "case": 28,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 344.378
+     },
+     {
+      "case": 29,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 342.426
+     },
+     {
+      "case": 30,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 483.565
+     },
+     {
+      "case": 31,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 369.268
+     },
+     {
+      "case": 32,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 336.945
+     },
+     {
+      "case": 33,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 347.097
+     },
+     {
+      "case": 34,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 367.901
+     },
+     {
+      "case": 35,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 494.304
+     },
+     {
+      "case": 36,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 367.485
+     },
+     {
+      "case": 37,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 372.934
+     },
+     {
+      "case": 38,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 345.46
+     },
+     {
+      "case": 39,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 376.432
+     },
+     {
+      "case": 40,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 337.271
+     },
+     {
+      "case": 41,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 348.495
+     },
+     {
+      "case": 42,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 381.836
+     },
+     {
+      "case": 43,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 356.81
+     },
+     {
+      "case": 44,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 369.091
+     },
+     {
+      "case": 45,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 328.115
+     },
+     {
+      "case": 46,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 327.958
+     },
+     {
+      "case": 47,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 335.448
+     },
+     {
+      "case": 48,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 362.677
+     },
+     {
+      "case": 49,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 491.264
+     },
+     {
+      "case": 50,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 314.865
+     },
+     {
+      "case": 51,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 321.693
+     },
+     {
+      "case": 52,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 327.726
+     },
+     {
+      "case": 53,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 348.587
+     },
+     {
+      "case": 54,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 350.304
+     },
+     {
+      "case": 55,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 332.964
+     },
+     {
+      "case": 56,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 321.648
+     },
+     {
+      "case": 57,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 330.846
+     },
+     {
+      "case": 58,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 327.683
+     },
+     {
+      "case": 59,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 339.928
+     },
+     {
+      "case": 60,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 372.981
+     },
+     {
+      "case": 61,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 333.886
+     },
+     {
+      "case": 62,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 351.946
+     },
+     {
+      "case": 63,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 460.433
+     },
+     {
+      "case": 64,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 335.444
+     },
+     {
+      "case": 65,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 343.053
+     },
+     {
+      "case": 66,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 332.782
+     },
+     {
+      "case": 67,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 320.019
+     },
+     {
+      "case": 68,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 348.096
+     },
+     {
+      "case": 69,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 314.964
+     },
+     {
+      "case": 70,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 332.217
+     },
+     {
+      "case": 71,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 328.408
+     },
+     {
+      "case": 72,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 358.92
+     },
+     {
+      "case": 73,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 325.821
+     },
+     {
+      "case": 74,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 314.523
+     },
+     {
+      "case": 75,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 320.185
+     },
+     {
+      "case": 76,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 319.636
+     },
+     {
+      "case": 77,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 318.734
+     },
+     {
+      "case": 78,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_retrieval_unavailable",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 347.975
+     }
+    ],
+    "patterns": [
+     {
+      "case": 1,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 390.593
+     },
+     {
+      "case": 2,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 406.351
+     },
+     {
+      "case": 3,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 391.417
+     },
+     {
+      "case": 4,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-103-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 776.207
+     },
+     {
+      "case": 5,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 408.11
+     },
+     {
+      "case": 6,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-104-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 759.729
+     },
+     {
+      "case": 7,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 390.336
+     },
+     {
+      "case": 8,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-105-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 759.014
+     },
+     {
+      "case": 9,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 419.569
+     },
+     {
+      "case": 10,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-106-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 753.93
+     },
+     {
+      "case": 11,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 421.815
+     },
+     {
+      "case": 12,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 410.636
+     },
+     {
+      "case": 13,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-108-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 738.391
+     },
+     {
+      "case": 14,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 397.706
+     },
+     {
+      "case": 15,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-109-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 791.491
+     },
+     {
+      "case": 16,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 428.666
+     },
+     {
+      "case": 17,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-110-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 750.009
+     },
+     {
+      "case": 18,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 423.122
+     },
+     {
+      "case": 19,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-111-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 780.039
+     },
+     {
+      "case": 20,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 435.562
+     },
+     {
+      "case": 21,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 407.128
+     },
+     {
+      "case": 22,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 402.872
+     },
+     {
+      "case": 23,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 401.386
+     },
+     {
+      "case": 24,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 389.825
+     },
+     {
+      "case": 25,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-116-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 759.212
+     },
+     {
+      "case": 26,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 481.788
+     },
+     {
+      "case": 27,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-117-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 772.921
+     },
+     {
+      "case": 28,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 390.204
+     },
+     {
+      "case": 29,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-118-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 736.009
+     },
+     {
+      "case": 30,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 473.522
+     },
+     {
+      "case": 31,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-119-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 771.805
+     },
+     {
+      "case": 32,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 423.053
+     },
+     {
+      "case": 33,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 416.391
+     },
+     {
+      "case": 34,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-121-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 753.042
+     },
+     {
+      "case": 35,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 473.608
+     },
+     {
+      "case": 36,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-122-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 816.137
+     },
+     {
+      "case": 37,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 400.656
+     },
+     {
+      "case": 38,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-123-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 784.203
+     },
+     {
+      "case": 39,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 423.962
+     },
+     {
+      "case": 40,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 413.755
+     },
+     {
+      "case": 41,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-125-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 756.499
+     },
+     {
+      "case": 42,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 387.105
+     },
+     {
+      "case": 43,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-126-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 754.514
+     },
+     {
+      "case": 44,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 432.735
+     },
+     {
+      "case": 45,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 418.742
+     },
+     {
+      "case": 46,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-128-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 809.292
+     },
+     {
+      "case": 47,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 423.913
+     },
+     {
+      "case": 48,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-129-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 769.858
+     },
+     {
+      "case": 49,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 459.675
+     },
+     {
+      "case": 50,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-130-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 754.378
+     },
+     {
+      "case": 51,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 450.57
+     },
+     {
+      "case": 52,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-131-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 789.608
+     },
+     {
+      "case": 53,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 428.427
+     },
+     {
+      "case": 54,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-132-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 821.206
+     },
+     {
+      "case": 55,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 430.102
+     },
+     {
+      "case": 56,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-133-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 759.472
+     },
+     {
+      "case": 57,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 445.066
+     },
+     {
+      "case": 58,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 385.42
+     },
+     {
+      "case": 59,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 427.682
+     },
+     {
+      "case": 60,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-136-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 771.319
+     },
+     {
+      "case": 61,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 405.877
+     },
+     {
+      "case": 62,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-137-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 752.582
+     },
+     {
+      "case": 63,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 464.663
+     },
+     {
+      "case": 64,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 395.904
+     },
+     {
+      "case": 65,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 492.071
+     },
+     {
+      "case": 66,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 412.506
+     },
+     {
+      "case": 67,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-140-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 757.296
+     },
+     {
+      "case": 68,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 409.925
+     },
+     {
+      "case": 69,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 391.873
+     },
+     {
+      "case": 70,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 391.22
+     },
+     {
+      "case": 71,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 413.478
+     },
+     {
+      "case": 72,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 431.928
+     },
+     {
+      "case": 73,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 398.604
+     },
+     {
+      "case": 74,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-146-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 750.196
+     },
+     {
+      "case": 75,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 398.315
+     },
+     {
+      "case": 76,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 396.964
+     },
+     {
+      "case": 77,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 413.407
+     },
+     {
+      "case": 78,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-148-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 785.568
+     }
+    ],
+    "patterns_and_model": [
+     {
+      "case": 1,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2426.704
+     },
+     {
+      "case": 2,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 1987.971
+     },
+     {
+      "case": 3,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2324.552
+     },
+     {
+      "case": 4,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-103-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2176.353
+     },
+     {
+      "case": 5,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 4311.954
+     },
+     {
+      "case": 6,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 3473.03
+     },
+     {
+      "case": 7,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2280.931
+     },
+     {
+      "case": 8,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-105-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2058.192
+     },
+     {
+      "case": 9,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2390.364
+     },
+     {
+      "case": 10,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-106-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2125.779
+     },
+     {
+      "case": 11,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2081.614
+     },
+     {
+      "case": 12,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2160.299
+     },
+     {
+      "case": 13,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-108-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2100.595
+     },
+     {
+      "case": 14,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2378.489
+     },
+     {
+      "case": 15,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-109-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2282.405
+     },
+     {
+      "case": 16,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2216.112
+     },
+     {
+      "case": 17,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-110-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2104.035
+     },
+     {
+      "case": 18,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2561.396
+     },
+     {
+      "case": 19,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-111-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2258.69
+     },
+     {
+      "case": 20,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 4545.147
+     },
+     {
+      "case": 21,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2139.865
+     },
+     {
+      "case": 22,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2143.458
+     },
+     {
+      "case": 23,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 3907.294
+     },
+     {
+      "case": 24,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2166.024
+     },
+     {
+      "case": 25,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-116-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2040.454
+     },
+     {
+      "case": 26,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 468.812
+     },
+     {
+      "case": 27,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-117-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2506.092
+     },
+     {
+      "case": 28,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2290.104
+     },
+     {
+      "case": 29,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-118-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2273.469
+     },
+     {
+      "case": 30,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 625.546
+     },
+     {
+      "case": 31,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-119-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 3104.657
+     },
+     {
+      "case": 32,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 5161.174
+     },
+     {
+      "case": 33,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2406.323
+     },
+     {
+      "case": 34,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-121-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2133.719
+     },
+     {
+      "case": 35,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 547.09
+     },
+     {
+      "case": 36,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-122-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2457.171
+     },
+     {
+      "case": 37,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2010.236
+     },
+     {
+      "case": 38,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-123-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 1893.017
+     },
+     {
+      "case": 39,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2114.934
+     },
+     {
+      "case": 40,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2129.534
+     },
+     {
+      "case": 41,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-125-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 1939.276
+     },
+     {
+      "case": 42,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2237.616
+     },
+     {
+      "case": 43,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-126-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2146.92
+     },
+     {
+      "case": 44,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 3996.986
+     },
+     {
+      "case": 45,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2152.91
+     },
+     {
+      "case": 46,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-128-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2188.353
+     },
+     {
+      "case": 47,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2427.443
+     },
+     {
+      "case": 48,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 1821.378
+     },
+     {
+      "case": 49,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 518.727
+     },
+     {
+      "case": 50,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-130-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2610.213
+     },
+     {
+      "case": 51,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2294.961
+     },
+     {
+      "case": 52,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-131-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 1995.967
+     },
+     {
+      "case": 53,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2366.894
+     },
+     {
+      "case": 54,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-132-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2238.566
+     },
+     {
+      "case": 55,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2061.493
+     },
+     {
+      "case": 56,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-133-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2184.74
+     },
+     {
+      "case": 57,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 4438.257
+     },
+     {
+      "case": 58,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2367.077
+     },
+     {
+      "case": 59,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2520.504
+     },
+     {
+      "case": 60,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-136-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2267.856
+     },
+     {
+      "case": 61,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2180.772
+     },
+     {
+      "case": 62,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-137-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2047.09
+     },
+     {
+      "case": 63,
+      "category": "clean",
+      "action": "RELEASE_FOR_PAYMENT",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 1,
+      "elapsed_ms": 491.277
+     },
+     {
+      "case": 64,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-138-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2510.941
+     },
+     {
+      "case": 65,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2077.803
+     },
+     {
+      "case": 66,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 1997.105
+     },
+     {
+      "case": 67,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-140-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 1994.619
+     },
+     {
+      "case": 68,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2221.619
+     },
+     {
+      "case": 69,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 1969.936
+     },
+     {
+      "case": 70,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 1978.375
+     },
+     {
+      "case": 71,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2196.425
+     },
+     {
+      "case": 72,
+      "category": "unsupported_terms",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 4468.995
+     },
+     {
+      "case": 73,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 4259.237
+     },
+     {
+      "case": 74,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-146-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 3974.443
+     },
+     {
+      "case": 75,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2329.716
+     },
+     {
+      "case": 76,
+      "category": "credit_due",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "contract_term_needs_review",
+      "action_correct": false,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 1568.651
+     },
+     {
+      "case": 77,
+      "category": "inside_limit",
+      "action": "ESCALATE_TO_HUMAN",
+      "reason": "no_credit_due_under_contract",
+      "action_correct": true,
+      "cited_clause_ids": [],
+      "erp_actions": 0,
+      "elapsed_ms": 2199.049
+     },
+     {
+      "case": 78,
+      "category": "credit_due",
+      "action": "SHORT_PAY",
+      "reason": null,
+      "action_correct": true,
+      "cited_clause_ids": [
+       "CT-148-BASE \u00a75.1"
+      ],
+      "erp_actions": 1,
+      "elapsed_ms": 2137.813
+     }
+    ]
+   }
+  }
+ ],
+ "before_the_amendment_fix": {
+  "release": {
+   "rules_only": {
+    "cases": 40,
+    "correct": 28
+   },
+   "patterns": {
+    "cases": 40,
+    "correct": 32
+   },
+   "patterns_and_model": {
+    "cases": 40,
+    "correct": 32
+   }
+  },
+  "followup": {
+   "rules_only": {
+    "cases": 40,
+    "correct": 28
+   },
+   "patterns": {
+    "cases": 40,
+    "correct": 32
+   },
+   "patterns_and_model": {
+    "cases": 40,
+    "correct": 32
+   }
+  }
+ }
+}
