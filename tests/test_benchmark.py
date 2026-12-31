@@ -19,12 +19,13 @@ class BenchmarkTests(unittest.TestCase):
         cls.case = next(case for case in catalog["cases"] if case["category"] == "price_amendment")
 
     def test_prompt_uses_facts_without_reference_labels_or_author_description(self):
-        prompt = facts(self.defaults, self.case)
+        prompt = facts(self.defaults, self.case, protocol="v2")
         self.assertNotIn("expected", prompt)
         self.assertNotIn("description", prompt)
         self.assertNotIn("id", prompt)
         self.assertEqual(len(prompt["contract_clauses"]), 2)
         self.assertEqual(prompt["invoice"]["unit_price"], "10.40")
+        self.assertEqual(prompt["assessment_date"], self.case["inputs"].get("as_of", prompt["invoice"]["invoice_date"]))
 
     def test_citations_use_the_effective_clause_for_the_expected_resolution(self):
         current = score('{"action":"RELEASE_FOR_PAYMENT","clause_ids":["V-017-AMEND-4.3"]}', self.case)
@@ -52,6 +53,9 @@ class BenchmarkTests(unittest.TestCase):
         self.assertTrue(result["accepted"])
         self.assertTrue(result["abstained"])
         self.assertFalse(result["resolved"])
+        unsupported = score('{"action":"ESCALATE_TO_HUMAN","clause_ids":["V-017-AMEND-4.3"]}', self.case)
+        self.assertFalse(unsupported["accepted"])
+        self.assertEqual((unsupported["action"], unsupported["citation_count"]), ("ESCALATE_TO_HUMAN", 1))
 
     def test_provider_failures_stay_in_attempt_denominators(self):
         response = score('{"action":"ESCALATE_TO_HUMAN","clause_ids":[]}', self.case)

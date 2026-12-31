@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Case request | AutoOps{% endblock %}
+{% block content %}
+<section class="signin panel"><h1>Case request</h1><p>{{ message }}</p>
+  {% if successor_case_id %}<a class="button" href="/ui/cases/{{ successor_case_id }}">Open refreshed case</a>
+  {% else %}<a class="button secondary" href="/">Return to invoice cases</a>{% endif %}
+</section>
+{% endblock %}

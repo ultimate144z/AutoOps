@@ -1,0 +1,7 @@
+{"time":"2026-12-31T13:15:41.825781+00:00","event":"workflow_node","case_id":"CASE-46903ee580c44bd5abc8e9c6106e0a08","node":"run_match","outcome":"retrieve_policy","elapsed_ms":5.658}
+{"time":"2026-12-31T13:15:41.877798+00:00","event":"contract_retrieval","case_id":"CASE-46903ee580c44bd5abc8e9c6106e0a08","clause_count":5,"quarantine_count":0,"evidence_sha256":"c72f7a292e71e7a62232c740875bdb0861a9a9b19bd9b090ef866fda8090ea2b"}
+{"time":"2026-12-31T13:15:41.878019+00:00","event":"workflow_node","case_id":"CASE-46903ee580c44bd5abc8e9c6106e0a08","node":"retrieve_policy","outcome":"investigate","elapsed_ms":51.275}
+{"time":"2026-12-31T13:15:41.879392+00:00","event":"workflow_node","case_id":"CASE-46903ee580c44bd5abc8e9c6106e0a08","node":"investigate","outcome":"propose","elapsed_ms":0.003}
+{"time":"2026-12-31T13:15:54.076753+00:00","event":"model_proposal","case_id":"CASE-46903ee580c44bd5abc8e9c6106e0a08","model":"granite3.3:2b","prompt_sha256":"f96f6c93a034a1ff31296a5361c7423256dd0bb851089c7de33471985ee498d2","action":"ESCALATE_TO_HUMAN","input_sha256":"b9da4d25a5782dc3c2f6b83ffbbd49b13774f371c32c12e7532a3d8aa936be56","prompt_tokens":1764,"response_tokens":13,"elapsed_ms":12188.885}
+{"time":"2026-12-31T13:15:54.077020+00:00","event":"workflow_node","case_id":"CASE-46903ee580c44bd5abc8e9c6106e0a08","node":"propose","outcome":"policy_guard","elapsed_ms":12195.854}
+{"time":"2026-12-31T13:15:54.099004+00:00","event":"workflow_node","case_id":"CASE-46903ee580c44bd5abc8e9c6106e0a08","node":"policy_guard","outcome":"escalate","elapsed_ms":20.953}

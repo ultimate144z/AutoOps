@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}{{ case.invoice_id }} | AutoOps{% endblock %}
+{% block content %}
+{% set summary = record.get('summary', {}) %}
+{% set proposal = record.get('proposal') %}
+<a class="back" href="/">← Invoice cases</a>
+<div class="page-heading">
+  <div><h1>{{ case.invoice_id }}</h1><p class="muted">{{ summary.get('vendor_id', 'Vendor pending') }} · Assessed {{ case.as_of }}</p></div>
+  <div class="row"><span class="status" data-state="{{ case.current_status }}">{{ case.current_status|label(title=true) }}</span><a class="button secondary" href="/ui/cases/{{ case.case_id }}">Refresh</a></div>
+</div>
+{% if record.get('successor_case_id') %}<p class="notice">ERP evidence changed. <a href="/ui/cases/{{ record.successor_case_id }}">Open the refreshed assessment</a>.</p>{% endif %}
+{% if not summary %}<p class="notice">Assessment is in progress. Refresh to check the case.</p>{% endif %}
+<div class="case-grid">
+  <section class="panel section" aria-labelledby="matching">
+    <h2 id="matching">Matching evidence</h2>
+    {% if summary %}
+    <dl class="figures"><div><dt>Supplier invoice</dt><dd>{{ summary.currency }} {{ summary.total }}</dd></div>
+      <div><dt>Reconciled total</dt><dd>{{ summary.currency }} {{ summary.calculated_total }}</dd></div></dl>
+    {% if summary.lines %}
+    <div class="table-wrap"><table><thead><tr><th scope="col">PO line</th><th scope="col">Ordered</th><th scope="col">Received</th><th scope="col">Billed</th><th scope="col">Price variance</th></tr></thead>
+      <tbody>{% for line in summary.lines %}<tr><th scope="row">{{ line.po }} / {{ line.line }}</th><td>{{ line.ordered }}</td><td>{{ line.received }}</td><td>{{ line.billed }}</td><td>{% for variance in line.price_variances_pct %}{{ variance|percent if variance is not none else '—' }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>{% endfor %}</tbody></table></div>
+    {% endif %}
+    {% if summary.findings %}<ul class="findings">{% for finding in summary.findings %}<li>{{ finding|label }}</li>{% endfor %}</ul>{% endif %}
+    {% endif %}
+    {% if record.get('evidence') %}
+    <h3>Contract clauses</h3>
+    {% for clause in record.evidence.hits %}
+    <details{% if proposal and clause.id in proposal.clause_ids %} open{% endif %}>
+      <summary>{{ clause.id }} <span class="muted">Page {{ clause.page }}</span></summary>
+      <p>{{ clause.text }}</p>
+    </details>
+    {% else %}<p class="muted">No effective clauses found.</p>{% endfor %}
+    {% set terms = record.get('contract_terms') %}
+    {% if terms %}
+    <h3>Contract terms used</h3>
+    <dl class="figures"><div><dt>Credit</dt><dd>{{ terms.credit_pct|percent }}</dd></div>
+      <div><dt>Credit starts</dt><dd>More than {{ terms.grace_days }} {{ 'day' if terms.grace_days == 1 else 'days' }} late</dd></div>
+      <div><dt>Delivered late by</dt><dd>{{ terms.days_late }} {{ 'day' if terms.days_late == 1 else 'days' }}</dd></div>
+      <div><dt>Read by</dt><dd>{{ {'patterns': 'Fixed patterns', 'patterns_and_model': 'Fixed patterns, confirmed by a local model'}.get(terms.source, 'Local model, checked by code') }}</dd></div></dl>
+    {% if terms.source == 'model' and record.get('term_reading') %}
+    <p class="notice">A local model selected this wording: “{{ record.term_reading.days_quote }}” and “{{ record.term_reading.percent_quote }}”. Compare it with the clause before you decide.</p>
+    {% endif %}
+    {% endif %}
+    {% if record.evidence.quarantined %}<p class="notice">Some clauses require manual verification.</p>{% endif %}
+    {% endif %}
+  </section>
+  <aside class="panel section" aria-labelledby="review">
+    <h2 id="review">Resolution</h2>
+    {% if record.get('automatic') %}<p>{% if case.current_status == 'CLOSED' %}Released through the clean-match policy.{% else %}The clean-match policy queued this release.{% endif %}</p>{% endif %}
+    {% if proposal and (case.current_status != 'NEEDS_HUMAN' or not record.get('reason')) %}
+      <p class="action">{{ proposal.action|label(title=true) }}</p>
+      <p>{{ proposal.rationale }}</p>
+      {% if record.get('amount') %}<p class="amount">{{ summary.currency }} {{ record.amount }}</p>{% endif %}
+      {% if proposal.vendor_draft %}<h3>Vendor message draft</h3><p>{{ proposal.vendor_draft }}</p>{% endif %}
+    {% endif %}
+    {% if record.get('reason') %}<p>{{ record.reason|label }}</p>{% endif %}
+    {% if case.erp_action_id %}<p>ERP action <code>{{ case.erp_action_id }}</code></p>{% endif %}
+    {% if can_decide %}
+    <form method="post" class="row actions">
+      <input name="csrf" type="hidden" value="{{ user.csrf }}"><input name="reviewed_hash" type="hidden" value="{{ case.reviewed_hash }}">
+      <button formaction="/ui/cases/{{ case.case_id }}/approve" type="submit">Approve action</button>
+      <button class="secondary" formaction="/ui/cases/{{ case.case_id }}/reject" type="submit">Reject proposal</button>
+    </form>
+    {% endif %}
+    {% if can_edit and proposal %}
+    <details><summary>Edit proposal</summary>
+      <form method="post" action="/ui/cases/{{ case.case_id }}/edit" class="stack">
+        <input name="csrf" type="hidden" value="{{ user.csrf }}"><input name="reviewed_hash" type="hidden" value="{{ case.reviewed_hash }}">
+        {% if proposal.amount_ref %}<input name="amount_ref" type="hidden" value="{{ proposal.amount_ref }}">{% endif %}
+        <label>Action<select name="action">{% for option in edit_actions %}<option value="{{ option.value }}"{% if option.value == proposal.action %} selected{% endif %}>{{ option.value|label(title=true) }}</option>{% endfor %}</select></label>
+        <label>Rationale<textarea name="rationale" maxlength="1000" rows="4" required>{{ proposal.rationale }}</textarea></label>
+        {% if record.get('evidence') and record.evidence.hits %}<fieldset><legend>Supporting clauses</legend>
+          {% for clause in record.evidence.hits %}<label class="choice"><input type="checkbox" name="clause_ids" value="{{ clause.id }}"{% if clause.id in proposal.clause_ids %} checked{% endif %}> {{ clause.id }}</label>{% endfor %}</fieldset>{% endif %}
+        <button class="secondary" type="submit">Save revision</button>
+      </form>
+    </details>
+    {% endif %}
+    <h3>Case activity</h3>
+    <ol class="events">{% for id, event, when in events %}<li><span>{{ event|label }}</span><time datetime="{{ (when|utc).isoformat() }}">{{ (when|utc).strftime('%H:%M:%S UTC') }}</time></li>{% endfor %}</ol>
+  </aside>
+</div>
+{% endblock %}

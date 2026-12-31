@@ -1,61 +1,69 @@
-# Publish AutoOps by phase
+# Publish AutoOps
 
-The owner runs the Git commands. Review your current branch and the staged diff before each commit. Run the phases in order from the repository root. You can publish the branches together after returning.
+The owner runs these commands. The M0 and M1 pull request is already merged, and everything since then is uncommitted.
 
-## M0 · Scaffold and curated data
+## Before you publish
+
+1. Start the console and try it. Open `INV-WORDING` to see the model at work, `INV-VARIANCE` for a price difference, and `INV-REVIEW` for a case that needs a person. [How to start it](OPERATIONS.md)
+2. Read the [README](../README.md) and the [evaluation](EVALUATION.md).
+
+## Create the branch
+
+Run this from the repository root. The fetch is needed because the local copy of `origin/main` predates the merge.
 
 ```powershell
+git fetch origin
+git switch -c autoops/local-review-release origin/main
 git status --short
-git switch -c autoops/m0-setup
-git add -- .gitattributes .gitignore .githooks/pre-commit .github/workflows/ci.yml .python-version global.json AGENTS.md AUTOOPS_SPEC.md Makefile docs/BUILD_PLAN.md docs/DECISIONS.md docs/PROGRESS.md docs/research/R13-dotnet.md docs/research/R14-python.md eval/cases/curated tests/__init__.py tests/test_curated_cases.py
-git update-index --chmod=+x -- .githooks/pre-commit
-git diff --cached --check
-git diff --cached --stat
-git commit -m "Scaffold AutoOps and curate synthetic invoice cases"
-git push -u origin autoops/m0-setup
 ```
 
-These commands assume the Git index starts clear. Use the GitHub Actions tab to find the run started by opening a pull request. The [progress log](PROGRESS.md) records the remaining acceptance work for M0. [GitHub workflow runs](https://docs.github.com/en/actions/how-tos/monitor-workflows/view-workflow-run-history)
+The switch keeps your uncommitted files. If Git refuses, stop there. Nothing will have changed.
 
-## M1 · Matcher and ERP simulator
+## Commit in five groups
 
-Create the next branch from the M0 commit. If you merge M0 first, you can branch from the updated `main` instead.
+The groups give the history a readable order. The tests were run on all of them together, so only the last commit is a tested state.
 
 ```powershell
-git switch -c autoops/m1-domain
-git add -- .github/workflows/erp.yml NuGet.Config deploy/compose.erp.yaml deploy/db/001-erp.sql services/erp-sim services/autoops/autoops scripts/seed_data.py scripts/test_erp.py tests/test_matcher.py tests/test_erp_client.py tests/test_seed_data.py docs/research/R03-three-way-matching.md docs/research/R04-receipt-xml.md
-git diff --cached --check
-git diff --cached --stat
-git commit -m "Implement the deterministic matcher and Postgres ERP simulator"
-git push -u origin autoops/m1-domain
+git add -- deploy/db/002-policy.sql docs/benchmarks/retrieval-dev-windows.json docs/research/R10-embeddings.md docs/research/R11-pgvector.md docs/research/R12-pdf-parsing.md eval/retrieval scripts/benchmark_retrieval.py scripts/generate_contracts.py scripts/load_contracts.py scripts/test_erp.py services/autoops/autoops/domain.py services/autoops/autoops/contract_ingest.py services/autoops/autoops/contract_pdf_worker.py services/autoops/autoops/contract_policy.py services/autoops/autoops/embeddings.py services/autoops/autoops/policy_store.py services/autoops/contract-requirements.in services/autoops/contract-requirements.lock tests/test_contract_ingest.py tests/test_contract_policy.py
+git commit -m "Add contract ingestion and pgvector retrieval"
 ```
-
-The GitHub ERP check runs against a disposable Postgres instance. Use the default branch as the pull request base after M0 is merged. Use the M0 branch as the base if you want to review M1 while M0 is still open.
-
-## Local benchmark, validated spikes, and documentation
 
 ```powershell
-git add -- README.md docs/HANDOFF.md docs/THREAT_MODEL.md docs/WALKTHROUGH.md docs/research/R01-langgraph.md docs/research/R02-mcp.md docs/research/R09-local-inference.md scripts/benchmark_ollama.py tests/test_benchmark.py spikes
-git diff --cached --check
-git diff --cached --stat
-git commit -m "Verify workflow and MCP spikes and add the local model benchmark"
-git push
+git add -- deploy/db/003-workflow.sql docs/APPROVAL_WORKFLOW.md policy scripts/run_outbox.py scripts/test_approvals.py services/autoops/autoops/approval_store.py services/autoops/autoops/approval_tokens.py services/autoops/autoops/erp_client.py services/autoops/autoops/erp_executor.py services/autoops/autoops/matcher.py services/autoops/autoops/outbox_executor.py services/autoops/autoops/review_policy.py tests/test_approval_tokens.py tests/test_review_policy.py tests/test_seed_data.py
+git commit -m "Add signed approvals and a crash-safe ERP executor"
 ```
-
-The benchmark runner is ready for a verified localhost Ollama process and known model digests. Actual run status belongs in the [progress log](PROGRESS.md).
-
-To repeat the spikes, install the hash-locked requirements into a CPython 3.14.11 virtual environment and point the runner at a verified native PostgreSQL binary directory.
 
 ```powershell
-python -m pip install --require-hashes --only-binary=:all: -r spikes/requirements.lock
-python -m spikes.run --postgres-bin G:\path\to\pgsql\bin
+git add -- deploy/db/004-case-service.sql scripts/capture_review.py scripts/demo_local.py scripts/run_cases.py scripts/run_mcp.py scripts/test_cases.py services/autoops/autoops services/autoops/workflow-requirements.in services/autoops/workflow-requirements.lock tests/test_case_mcp.py tests/test_case_views.py tests/test_contract_terms_workflow.py tests/test_late_terms.py tests/test_late_terms_generated.py tests/test_red_team.py tests/test_telemetry.py tests/test_term_reader.py
+git commit -m "Add the case workflow, review console, and contract term reader"
 ```
-
-M2 research prep is also available as a separate commit once the preceding files are on the branch you want to extend.
 
 ```powershell
-git add -- docs/research/R10-embeddings.md docs/research/R11-pgvector.md docs/research/R12-pdf-parsing.md
-git diff --cached --check
-git commit -m "Research local embeddings, pgvector, and contract PDF ingestion"
-git push
+git add -- docs/benchmarks eval scripts/benchmark_ollama.py scripts/eval_e2e.py tests/test_benchmark.py tests/test_term_eval.py
+git commit -m "Evaluate contract reading against a no-AI control"
 ```
+
+```powershell
+git add -- .gitattributes .github .gitleaks.toml Makefile README.md docs pyproject.toml services/autoops/dev-requirements.in services/autoops/dev-requirements.lock
+git commit -m "Add quality checks and release documentation"
+```
+
+`git status --short` should now print nothing.
+
+## Open the pull request
+
+```powershell
+git push -u origin autoops/local-review-release
+gh pr create --base main --head autoops/local-review-release --title "Complete the AutoOps local release" --body "Adds contract retrieval, signed approvals, crash-safe execution, the review console, the contract term reader, and the evaluation. Results and limitations are in docs/EVALUATION.md and docs/LIMITATIONS.md."
+gh pr checks --watch
+```
+
+Wait for all checks. When everything is green:
+
+```powershell
+gh pr merge --merge
+git switch main
+git pull
+```
+
+The `.local` folder and `eval/reports` stay on your computer. Git ignores both.

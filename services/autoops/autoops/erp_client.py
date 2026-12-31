@@ -38,7 +38,7 @@ class ErpMatchSnapshot:
 
 
 def _bounded_number(value: object) -> Decimal:
-    if type(value) not in (int, Decimal):
+    if isinstance(value, bool) or not isinstance(value, (int, Decimal)):
         raise ValueError("ERP monetary and quantity fields must be JSON numbers")
     return Decimal(value)
 
@@ -156,22 +156,25 @@ def parse_snapshot(raw: bytes, invoice_id: str, as_of: date) -> ErpMatchSnapshot
         raise ErpProtocolError("ERP returned an invalid matching snapshot") from None
 
 
+def _erp_origin(base_url: str) -> tuple[type, str, int | None]:
+    url = urlsplit(base_url)
+    if (
+        url.scheme not in {"http", "https"} or not url.hostname or url.username is not None
+        or url.password is not None or url.path not in ("", "/") or url.query or url.fragment
+        or (url.scheme == "http" and url.hostname not in LOCAL_ERP_HOSTS)
+    ):
+        raise ValueError("Configure an HTTPS ERP origin or an explicitly supported local HTTP origin")
+    connection = http.client.HTTPSConnection if url.scheme == "https" else http.client.HTTPConnection
+    return connection, url.hostname, url.port
+
+
 class ErpReadClient:
     def __init__(self, base_url: str, read_token: str, timeout: float = 5.0):
-        url = urlsplit(base_url)
-        if (
-            url.scheme not in {"http", "https"} or not url.hostname or url.username is not None
-            or url.password is not None or url.path not in ("", "/") or url.query or url.fragment
-            or (url.scheme == "http" and url.hostname not in LOCAL_ERP_HOSTS)
-        ):
-            raise ValueError("Configure an HTTPS ERP origin or an explicitly supported local HTTP origin")
+        self._connection, self._host, self._port = _erp_origin(base_url)
         if SERVICE_TOKEN.fullmatch(read_token) is None:
             raise ValueError("ERP read credentials must be 32-byte lowercase hex tokens")
         if not 0 < timeout <= 60:
             raise ValueError("ERP timeout must be between zero and 60 seconds")
-        self._connection = http.client.HTTPSConnection if url.scheme == "https" else http.client.HTTPConnection
-        self._host = url.hostname
-        self._port = url.port
         self._read_token = read_token
         self._timeout = timeout
 

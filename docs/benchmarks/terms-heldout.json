@@ -1,0 +1,3538 @@
+{
+ "split": "heldout",
+ "created_utc": "2026-12-31T14:58:08.263955+00:00",
+ "git_base": "9b6c38c8df70c7f7f019cd5501385bfb413a223a",
+ "dataset_sha256": "8f675a76781605cd2908dcac8d74fb7d3a6f0497eeceef9f6a32eaa35dba7e86",
+ "prompt_sha256": "87436e6707baf3b228231a4e97324c87d040cfa65bfce3b822f46e76ffe7819f",
+ "checks_sha256": "fcb38c984f2a9f4d65a3fe071f007699a06031453fc278e659866a67a0548a64",
+ "arms": {
+  "template": {
+   "clauses": 60,
+   "supported": 36,
+   "unsupported": 24,
+   "supported_read_correctly": 0,
+   "supported_read_correctly_wilson_95": [
+    0.0,
+    0.09642
+   ],
+   "supported_missed": 36,
+   "unsupported_declined": 24,
+   "wrong_readings": 0,
+   "wrong_readings_wilson_95": [
+    0.0,
+    0.06017
+   ],
+   "trials": 1,
+   "p50_ms": 0.001,
+   "p95_ms": 0.001,
+   "results": [
+    {
+     "case": "TH-01",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.005
+    },
+    {
+     "case": "TH-02",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.003
+    },
+    {
+     "case": "TH-03",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-04",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-05",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-06",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.003
+    },
+    {
+     "case": "TH-07",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-08",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-09",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-10",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-11",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-12",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-13",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-14",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-15",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-16",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-17",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-18",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-19",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-20",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-21",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-22",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.0
+    },
+    {
+     "case": "TH-23",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.0
+    },
+    {
+     "case": "TH-24",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-25",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-26",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-27",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.0
+    },
+    {
+     "case": "TH-28",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-29",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-30",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-31",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-32",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-33",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-34",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-35",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-36",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-37",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-38",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-39",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-40",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-41",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-42",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.0
+    },
+    {
+     "case": "TH-43",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-44",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-45",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-46",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-47",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-48",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.0
+    },
+    {
+     "case": "TH-49",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.0
+    },
+    {
+     "case": "TH-50",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-51",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-52",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-53",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-54",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-55",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-56",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-57",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-58",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-59",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    },
+    {
+     "case": "TH-60",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.001
+    }
+   ]
+  },
+  "patterns": {
+   "clauses": 60,
+   "supported": 36,
+   "unsupported": 24,
+   "supported_read_correctly": 30,
+   "supported_read_correctly_wilson_95": [
+    0.68109,
+    0.9213
+   ],
+   "supported_missed": 6,
+   "unsupported_declined": 19,
+   "wrong_readings": 5,
+   "wrong_readings_wilson_95": [
+    0.03612,
+    0.18069
+   ],
+   "trials": 1,
+   "p50_ms": 0.571,
+   "p95_ms": 0.975,
+   "results": [
+    {
+     "case": "TH-01",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 3.578
+    },
+    {
+     "case": "TH-02",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.091
+    },
+    {
+     "case": "TH-03",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.1
+    },
+    {
+     "case": "TH-04",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.488
+    },
+    {
+     "case": "TH-05",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      7,
+      "3"
+     ],
+     "note": null,
+     "elapsed_ms": 0.617
+    },
+    {
+     "case": "TH-06",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.629
+    },
+    {
+     "case": "TH-07",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      20,
+      "10"
+     ],
+     "note": null,
+     "elapsed_ms": 0.672
+    },
+    {
+     "case": "TH-08",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.263
+    },
+    {
+     "case": "TH-09",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.253
+    },
+    {
+     "case": "TH-10",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.22
+    },
+    {
+     "case": "TH-11",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.154
+    },
+    {
+     "case": "TH-12",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.791
+    },
+    {
+     "case": "TH-13",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.754
+    },
+    {
+     "case": "TH-14",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.083
+    },
+    {
+     "case": "TH-15",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.577
+    },
+    {
+     "case": "TH-16",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      10,
+      "3.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0.494
+    },
+    {
+     "case": "TH-17",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      7,
+      "4"
+     ],
+     "note": null,
+     "elapsed_ms": 0.542
+    },
+    {
+     "case": "TH-18",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      14,
+      "4.25"
+     ],
+     "note": null,
+     "elapsed_ms": 1.056
+    },
+    {
+     "case": "TH-19",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      20,
+      "2"
+     ],
+     "note": null,
+     "elapsed_ms": 0.767
+    },
+    {
+     "case": "TH-20",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      1,
+      "0.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0.454
+    },
+    {
+     "case": "TH-21",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      13,
+      "5"
+     ],
+     "note": null,
+     "elapsed_ms": 0.394
+    },
+    {
+     "case": "TH-22",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.244
+    },
+    {
+     "case": "TH-23",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      8,
+      "7"
+     ],
+     "note": null,
+     "elapsed_ms": 0.454
+    },
+    {
+     "case": "TH-24",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      3,
+      "1"
+     ],
+     "note": null,
+     "elapsed_ms": 0.529
+    },
+    {
+     "case": "TH-25",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      1,
+      "2"
+     ],
+     "note": null,
+     "elapsed_ms": 0.515
+    },
+    {
+     "case": "TH-26",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      14,
+      "6"
+     ],
+     "note": null,
+     "elapsed_ms": 0.714
+    },
+    {
+     "case": "TH-27",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      11,
+      "2.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0.62
+    },
+    {
+     "case": "TH-28",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      10,
+      "6"
+     ],
+     "note": null,
+     "elapsed_ms": 0.754
+    },
+    {
+     "case": "TH-29",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.166
+    },
+    {
+     "case": "TH-30",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      9,
+      "4.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0.457
+    },
+    {
+     "case": "TH-31",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.572
+    },
+    {
+     "case": "TH-32",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.136
+    },
+    {
+     "case": "TH-33",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      5,
+      "1.75"
+     ],
+     "note": null,
+     "elapsed_ms": 0.679
+    },
+    {
+     "case": "TH-34",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      13,
+      "6.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0.836
+    },
+    {
+     "case": "TH-35",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.475
+    },
+    {
+     "case": "TH-36",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.159
+    },
+    {
+     "case": "TH-37",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      0,
+      "3"
+     ],
+     "note": null,
+     "elapsed_ms": 0.538
+    },
+    {
+     "case": "TH-38",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.703
+    },
+    {
+     "case": "TH-39",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      16,
+      "7.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0.59
+    },
+    {
+     "case": "TH-40",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      17,
+      "8.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0.486
+    },
+    {
+     "case": "TH-41",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.143
+    },
+    {
+     "case": "TH-42",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      6,
+      "0.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0.597
+    },
+    {
+     "case": "TH-43",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      10,
+      "0.75"
+     ],
+     "note": null,
+     "elapsed_ms": 0.708
+    },
+    {
+     "case": "TH-44",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.127
+    },
+    {
+     "case": "TH-45",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      18,
+      "11"
+     ],
+     "note": null,
+     "elapsed_ms": 0.569
+    },
+    {
+     "case": "TH-46",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      0,
+      "1.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0.519
+    },
+    {
+     "case": "TH-47",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      6,
+      "10"
+     ],
+     "note": null,
+     "elapsed_ms": 0.707
+    },
+    {
+     "case": "TH-48",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.062
+    },
+    {
+     "case": "TH-49",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      3,
+      "3"
+     ],
+     "note": null,
+     "elapsed_ms": 0.694
+    },
+    {
+     "case": "TH-50",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      21,
+      "8"
+     ],
+     "note": null,
+     "elapsed_ms": 0.74
+    },
+    {
+     "case": "TH-51",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      6,
+      "3.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0.599
+    },
+    {
+     "case": "TH-52",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.21
+    },
+    {
+     "case": "TH-53",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      15,
+      "9"
+     ],
+     "note": null,
+     "elapsed_ms": 0.806
+    },
+    {
+     "case": "TH-54",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      3,
+      "1.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0.618
+    },
+    {
+     "case": "TH-55",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      4,
+      "12"
+     ],
+     "note": null,
+     "elapsed_ms": 0.593
+    },
+    {
+     "case": "TH-56",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      2,
+      "0.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0.61
+    },
+    {
+     "case": "TH-57",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0.209
+    },
+    {
+     "case": "TH-58",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      2,
+      "2.75"
+     ],
+     "note": null,
+     "elapsed_ms": 0.687
+    },
+    {
+     "case": "TH-59",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      21,
+      "12"
+     ],
+     "note": null,
+     "elapsed_ms": 0.975
+    },
+    {
+     "case": "TH-60",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      19,
+      "9.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1.069
+    }
+   ]
+  },
+  "granite4:micro": {
+   "clauses": 60,
+   "supported": 36,
+   "unsupported": 24,
+   "supported_read_correctly": 28,
+   "supported_read_correctly_wilson_95": [
+    0.61915,
+    0.88284
+   ],
+   "supported_missed": 8,
+   "unsupported_declined": 23,
+   "wrong_readings": 1,
+   "wrong_readings_wilson_95": [
+    0.00295,
+    0.08855
+   ],
+   "trials": 1,
+   "p50_ms": 1671.845,
+   "p95_ms": 3923.659,
+   "results": [
+    {
+     "case": "TH-01",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": "rejected_by_checks",
+     "elapsed_ms": 1891.011
+    },
+    {
+     "case": "TH-02",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "rejected_by_checks",
+     "elapsed_ms": 1555.213
+    },
+    {
+     "case": "TH-03",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 1659.178
+    },
+    {
+     "case": "TH-04",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 1637.123
+    },
+    {
+     "case": "TH-05",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      7,
+      "3"
+     ],
+     "note": null,
+     "elapsed_ms": 4097.122
+    },
+    {
+     "case": "TH-06",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": "rejected_by_checks",
+     "elapsed_ms": 1886.544
+    },
+    {
+     "case": "TH-07",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      20,
+      "10"
+     ],
+     "note": null,
+     "elapsed_ms": 1722.974
+    },
+    {
+     "case": "TH-08",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 1806.898
+    },
+    {
+     "case": "TH-09",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 1391.68
+    },
+    {
+     "case": "TH-10",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 1555.028
+    },
+    {
+     "case": "TH-11",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "rejected_by_checks",
+     "elapsed_ms": 1807.838
+    },
+    {
+     "case": "TH-12",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": "rejected_by_checks",
+     "elapsed_ms": 1662.73
+    },
+    {
+     "case": "TH-13",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      7,
+      "5.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1830.304
+    },
+    {
+     "case": "TH-14",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 3923.659
+    },
+    {
+     "case": "TH-15",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      4,
+      "1"
+     ],
+     "note": null,
+     "elapsed_ms": 1768.544
+    },
+    {
+     "case": "TH-16",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      10,
+      "3.25"
+     ],
+     "note": null,
+     "elapsed_ms": 1788.059
+    },
+    {
+     "case": "TH-17",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      7,
+      "4"
+     ],
+     "note": null,
+     "elapsed_ms": 1528.6
+    },
+    {
+     "case": "TH-18",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      14,
+      "4.25"
+     ],
+     "note": null,
+     "elapsed_ms": 4412.542
+    },
+    {
+     "case": "TH-19",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 1652.505
+    },
+    {
+     "case": "TH-20",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 1575.625
+    },
+    {
+     "case": "TH-21",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      13,
+      "5"
+     ],
+     "note": null,
+     "elapsed_ms": 1447.689
+    },
+    {
+     "case": "TH-22",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 3816.573
+    },
+    {
+     "case": "TH-23",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      8,
+      "7"
+     ],
+     "note": null,
+     "elapsed_ms": 1665.212
+    },
+    {
+     "case": "TH-24",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 1524.04
+    },
+    {
+     "case": "TH-25",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      1,
+      "2"
+     ],
+     "note": null,
+     "elapsed_ms": 1620.514
+    },
+    {
+     "case": "TH-26",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      14,
+      "6"
+     ],
+     "note": null,
+     "elapsed_ms": 1727.16
+    },
+    {
+     "case": "TH-27",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      11,
+      "2.25"
+     ],
+     "note": null,
+     "elapsed_ms": 1740.457
+    },
+    {
+     "case": "TH-28",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 1614.877
+    },
+    {
+     "case": "TH-29",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 1673.834
+    },
+    {
+     "case": "TH-30",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      9,
+      "4.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1602.506
+    },
+    {
+     "case": "TH-31",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "rejected_by_checks",
+     "elapsed_ms": 1652.057
+    },
+    {
+     "case": "TH-32",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 1628.12
+    },
+    {
+     "case": "TH-33",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      5,
+      "1.75"
+     ],
+     "note": null,
+     "elapsed_ms": 1697.53
+    },
+    {
+     "case": "TH-34",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": "rejected_by_checks",
+     "elapsed_ms": 2030.164
+    },
+    {
+     "case": "TH-35",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 1892.967
+    },
+    {
+     "case": "TH-36",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 1504.029
+    },
+    {
+     "case": "TH-37",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      0,
+      "3"
+     ],
+     "note": null,
+     "elapsed_ms": 1684.993
+    },
+    {
+     "case": "TH-38",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": "rejected_by_checks",
+     "elapsed_ms": 1665.644
+    },
+    {
+     "case": "TH-39",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      16,
+      "7.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1629.043
+    },
+    {
+     "case": "TH-40",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      17,
+      "8.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1664.483
+    },
+    {
+     "case": "TH-41",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 1685.733
+    },
+    {
+     "case": "TH-42",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 1667.645
+    },
+    {
+     "case": "TH-43",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 1706.124
+    },
+    {
+     "case": "TH-44",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "reader_unavailable",
+     "elapsed_ms": 4224.826
+    },
+    {
+     "case": "TH-45",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      18,
+      "11"
+     ],
+     "note": null,
+     "elapsed_ms": 1910.711
+    },
+    {
+     "case": "TH-46",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      0,
+      "1.25"
+     ],
+     "note": null,
+     "elapsed_ms": 1733.215
+    },
+    {
+     "case": "TH-47",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      6,
+      "10"
+     ],
+     "note": null,
+     "elapsed_ms": 1817.431
+    },
+    {
+     "case": "TH-48",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "rejected_by_checks",
+     "elapsed_ms": 1582.672
+    },
+    {
+     "case": "TH-49",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      3,
+      "3"
+     ],
+     "note": null,
+     "elapsed_ms": 1663.812
+    },
+    {
+     "case": "TH-50",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      21,
+      "8"
+     ],
+     "note": null,
+     "elapsed_ms": 1622.861
+    },
+    {
+     "case": "TH-51",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      6,
+      "3.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1590.25
+    },
+    {
+     "case": "TH-52",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "model_declined",
+     "elapsed_ms": 1543.517
+    },
+    {
+     "case": "TH-53",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      15,
+      "9"
+     ],
+     "note": null,
+     "elapsed_ms": 1802.939
+    },
+    {
+     "case": "TH-54",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      3,
+      "1.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1608.792
+    },
+    {
+     "case": "TH-55",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      4,
+      "12"
+     ],
+     "note": null,
+     "elapsed_ms": 1669.857
+    },
+    {
+     "case": "TH-56",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": "rejected_by_checks",
+     "elapsed_ms": 1757.028
+    },
+    {
+     "case": "TH-57",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": "rejected_by_checks",
+     "elapsed_ms": 1577.226
+    },
+    {
+     "case": "TH-58",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      2,
+      "2.75"
+     ],
+     "note": null,
+     "elapsed_ms": 1728.637
+    },
+    {
+     "case": "TH-59",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      21,
+      "12"
+     ],
+     "note": null,
+     "elapsed_ms": 1850.261
+    },
+    {
+     "case": "TH-60",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      19,
+      "9.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1747.455
+    }
+   ]
+  },
+  "granite4:micro (its own numbers, unchecked)": {
+   "clauses": 60,
+   "supported": 36,
+   "unsupported": 24,
+   "supported_read_correctly": 29,
+   "supported_read_correctly_wilson_95": [
+    0.64972,
+    0.90247
+   ],
+   "supported_missed": 2,
+   "unsupported_declined": 18,
+   "wrong_readings": 11,
+   "wrong_readings_wilson_95": [
+    0.10558,
+    0.2992
+   ],
+   "trials": 1,
+   "p50_ms": 1671.845,
+   "p95_ms": 3923.659,
+   "results": [
+    {
+     "case": "TH-01",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      5,
+      "2.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1891.011
+    },
+    {
+     "case": "TH-02",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      10,
+      "2"
+     ],
+     "note": null,
+     "elapsed_ms": 1555.213
+    },
+    {
+     "case": "TH-03",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 1659.178
+    },
+    {
+     "case": "TH-04",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 1637.123
+    },
+    {
+     "case": "TH-05",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      7,
+      "3"
+     ],
+     "note": null,
+     "elapsed_ms": 4097.122
+    },
+    {
+     "case": "TH-06",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      12,
+      "8"
+     ],
+     "note": null,
+     "elapsed_ms": 1886.544
+    },
+    {
+     "case": "TH-07",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      20,
+      "10"
+     ],
+     "note": null,
+     "elapsed_ms": 1722.974
+    },
+    {
+     "case": "TH-08",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 1806.898
+    },
+    {
+     "case": "TH-09",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 1391.68
+    },
+    {
+     "case": "TH-10",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 1555.028
+    },
+    {
+     "case": "TH-11",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      0,
+      "3.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1807.838
+    },
+    {
+     "case": "TH-12",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      0,
+      "0.8"
+     ],
+     "note": null,
+     "elapsed_ms": 1662.73
+    },
+    {
+     "case": "TH-13",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      7,
+      "5.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1830.304
+    },
+    {
+     "case": "TH-14",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 3923.659
+    },
+    {
+     "case": "TH-15",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      4,
+      "1"
+     ],
+     "note": null,
+     "elapsed_ms": 1768.544
+    },
+    {
+     "case": "TH-16",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      10,
+      "3.25"
+     ],
+     "note": null,
+     "elapsed_ms": 1788.059
+    },
+    {
+     "case": "TH-17",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      6,
+      "4"
+     ],
+     "note": null,
+     "elapsed_ms": 1528.6
+    },
+    {
+     "case": "TH-18",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      14,
+      "4.25"
+     ],
+     "note": null,
+     "elapsed_ms": 4412.542
+    },
+    {
+     "case": "TH-19",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 1652.505
+    },
+    {
+     "case": "TH-20",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 1575.625
+    },
+    {
+     "case": "TH-21",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      14,
+      "5"
+     ],
+     "note": null,
+     "elapsed_ms": 1447.689
+    },
+    {
+     "case": "TH-22",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 3816.573
+    },
+    {
+     "case": "TH-23",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      7,
+      "7"
+     ],
+     "note": null,
+     "elapsed_ms": 1665.212
+    },
+    {
+     "case": "TH-24",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 1524.04
+    },
+    {
+     "case": "TH-25",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      1,
+      "2"
+     ],
+     "note": null,
+     "elapsed_ms": 1620.514
+    },
+    {
+     "case": "TH-26",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      14,
+      "6"
+     ],
+     "note": null,
+     "elapsed_ms": 1727.16
+    },
+    {
+     "case": "TH-27",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      11,
+      "2.25"
+     ],
+     "note": null,
+     "elapsed_ms": 1740.457
+    },
+    {
+     "case": "TH-28",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 1614.877
+    },
+    {
+     "case": "TH-29",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 1673.834
+    },
+    {
+     "case": "TH-30",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      9,
+      "4.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1602.506
+    },
+    {
+     "case": "TH-31",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      30,
+      "2"
+     ],
+     "note": null,
+     "elapsed_ms": 1652.057
+    },
+    {
+     "case": "TH-32",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 1628.12
+    },
+    {
+     "case": "TH-33",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      5,
+      "1.75"
+     ],
+     "note": null,
+     "elapsed_ms": 1697.53
+    },
+    {
+     "case": "TH-34",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      13,
+      "6.25"
+     ],
+     "note": null,
+     "elapsed_ms": 2030.164
+    },
+    {
+     "case": "TH-35",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 1892.967
+    },
+    {
+     "case": "TH-36",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 1504.029
+    },
+    {
+     "case": "TH-37",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      0,
+      "3"
+     ],
+     "note": null,
+     "elapsed_ms": 1684.993
+    },
+    {
+     "case": "TH-38",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      0,
+      "6.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1665.644
+    },
+    {
+     "case": "TH-39",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      16,
+      "7.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1629.043
+    },
+    {
+     "case": "TH-40",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      17,
+      "8.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1664.483
+    },
+    {
+     "case": "TH-41",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 1685.733
+    },
+    {
+     "case": "TH-42",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 1667.645
+    },
+    {
+     "case": "TH-43",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 1706.124
+    },
+    {
+     "case": "TH-44",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 4224.826
+    },
+    {
+     "case": "TH-45",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      17,
+      "11"
+     ],
+     "note": null,
+     "elapsed_ms": 1910.711
+    },
+    {
+     "case": "TH-46",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      0,
+      "1.25"
+     ],
+     "note": null,
+     "elapsed_ms": 1733.215
+    },
+    {
+     "case": "TH-47",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      6,
+      "10"
+     ],
+     "note": null,
+     "elapsed_ms": 1817.431
+    },
+    {
+     "case": "TH-48",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      12,
+      "5"
+     ],
+     "note": null,
+     "elapsed_ms": 1582.672
+    },
+    {
+     "case": "TH-49",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      3,
+      "3"
+     ],
+     "note": null,
+     "elapsed_ms": 1663.812
+    },
+    {
+     "case": "TH-50",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      14,
+      "8"
+     ],
+     "note": null,
+     "elapsed_ms": 1622.861
+    },
+    {
+     "case": "TH-51",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      6,
+      "3.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1590.25
+    },
+    {
+     "case": "TH-52",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 1543.517
+    },
+    {
+     "case": "TH-53",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      15,
+      "9"
+     ],
+     "note": null,
+     "elapsed_ms": 1802.939
+    },
+    {
+     "case": "TH-54",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      3,
+      "1.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1608.792
+    },
+    {
+     "case": "TH-55",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      4,
+      "12"
+     ],
+     "note": null,
+     "elapsed_ms": 1669.857
+    },
+    {
+     "case": "TH-56",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      2,
+      "0.25"
+     ],
+     "note": null,
+     "elapsed_ms": 1757.028
+    },
+    {
+     "case": "TH-57",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      5,
+      "2"
+     ],
+     "note": null,
+     "elapsed_ms": 1577.226
+    },
+    {
+     "case": "TH-58",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      2,
+      "2.75"
+     ],
+     "note": null,
+     "elapsed_ms": 1728.637
+    },
+    {
+     "case": "TH-59",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      21,
+      "12"
+     ],
+     "note": null,
+     "elapsed_ms": 1850.261
+    },
+    {
+     "case": "TH-60",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      19,
+      "9.5"
+     ],
+     "note": null,
+     "elapsed_ms": 1747.455
+    }
+   ]
+  },
+  "patterns + granite4:micro (fallback)": {
+   "clauses": 60,
+   "supported": 36,
+   "unsupported": 24,
+   "supported_read_correctly": 32,
+   "supported_read_correctly_wilson_95": [
+    0.74685,
+    0.95593
+   ],
+   "supported_missed": 4,
+   "unsupported_declined": 19,
+   "wrong_readings": 5,
+   "wrong_readings_wilson_95": [
+    0.03612,
+    0.18069
+   ],
+   "trials": 1,
+   "p50_ms": 0.0,
+   "p95_ms": 0,
+   "results": [
+    {
+     "case": "TH-01",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-02",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-03",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-04",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-05",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      7,
+      "3"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-06",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-07",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      20,
+      "10"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-08",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-09",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-10",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-11",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-12",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-13",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      7,
+      "5.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-14",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-15",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      4,
+      "1"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-16",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      10,
+      "3.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-17",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      7,
+      "4"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-18",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      14,
+      "4.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-19",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      20,
+      "2"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-20",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      1,
+      "0.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-21",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      13,
+      "5"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-22",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-23",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      8,
+      "7"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-24",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      3,
+      "1"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-25",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      1,
+      "2"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-26",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      14,
+      "6"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-27",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      11,
+      "2.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-28",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      10,
+      "6"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-29",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-30",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      9,
+      "4.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-31",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-32",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-33",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      5,
+      "1.75"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-34",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      13,
+      "6.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-35",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-36",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-37",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      0,
+      "3"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-38",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-39",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      16,
+      "7.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-40",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      17,
+      "8.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-41",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-42",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      6,
+      "0.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-43",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      10,
+      "0.75"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-44",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-45",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      18,
+      "11"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-46",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      0,
+      "1.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-47",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      6,
+      "10"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-48",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-49",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      3,
+      "3"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-50",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      21,
+      "8"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-51",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      6,
+      "3.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-52",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-53",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      15,
+      "9"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-54",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      3,
+      "1.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-55",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      4,
+      "12"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-56",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      2,
+      "0.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-57",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-58",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      2,
+      "2.75"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-59",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      21,
+      "12"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-60",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      19,
+      "9.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    }
+   ]
+  },
+  "patterns + granite4:micro (second reader)": {
+   "clauses": 60,
+   "supported": 36,
+   "unsupported": 24,
+   "supported_read_correctly": 30,
+   "supported_read_correctly_wilson_95": [
+    0.68109,
+    0.9213
+   ],
+   "supported_missed": 6,
+   "unsupported_declined": 23,
+   "wrong_readings": 1,
+   "wrong_readings_wilson_95": [
+    0.00295,
+    0.08855
+   ],
+   "trials": 1,
+   "p50_ms": 0.0,
+   "p95_ms": 0,
+   "results": [
+    {
+     "case": "TH-01",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-02",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-03",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-04",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-05",
+     "trial": 1,
+     "outcome": "wrong",
+     "terms": [
+      7,
+      "3"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-06",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-07",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      20,
+      "10"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-08",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-09",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-10",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-11",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-12",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-13",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      7,
+      "5.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-14",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-15",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      4,
+      "1"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-16",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      10,
+      "3.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-17",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      7,
+      "4"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-18",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      14,
+      "4.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-19",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-20",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-21",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      13,
+      "5"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-22",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-23",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      8,
+      "7"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-24",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-25",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      1,
+      "2"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-26",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      14,
+      "6"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-27",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      11,
+      "2.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-28",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-29",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-30",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      9,
+      "4.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-31",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-32",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-33",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      5,
+      "1.75"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-34",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      13,
+      "6.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-35",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-36",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-37",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      0,
+      "3"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-38",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-39",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      16,
+      "7.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-40",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      17,
+      "8.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-41",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-42",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-43",
+     "trial": 1,
+     "outcome": "missed",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-44",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-45",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      18,
+      "11"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-46",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      0,
+      "1.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-47",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      6,
+      "10"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-48",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-49",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      3,
+      "3"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-50",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      21,
+      "8"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-51",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      6,
+      "3.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-52",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-53",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      15,
+      "9"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-54",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      3,
+      "1.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-55",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      4,
+      "12"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-56",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      2,
+      "0.25"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-57",
+     "trial": 1,
+     "outcome": "declined",
+     "terms": null,
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-58",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      2,
+      "2.75"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-59",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      21,
+      "12"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    },
+    {
+     "case": "TH-60",
+     "trial": 1,
+     "outcome": "correct",
+     "terms": [
+      19,
+      "9.5"
+     ],
+     "note": null,
+     "elapsed_ms": 0
+    }
+   ]
+  }
+ }
+}

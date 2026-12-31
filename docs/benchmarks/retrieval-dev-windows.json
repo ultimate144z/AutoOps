@@ -1,0 +1,1498 @@
+{
+  "dataset": "synthetic development retrieval",
+  "created_utc": "2026-12-31T08:50:10.736316+00:00",
+  "cases_sha256": "8645cbca6f06b853300ab3e3a7a041a0def28eecf9d957365cacb0551b174dc2",
+  "manifest_sha256": "f70e5238ecf684be3cf929bf67f05b203296a0ef04836e24aa7681e5eff23481",
+  "platform": "Windows",
+  "python": "3.14.11",
+  "postgresql": "17.12",
+  "pgvector": "0.8.3",
+  "documents": 22,
+  "clauses": 192,
+  "quarantined": {
+    "CT-015-SUSPICIOUS": "instruction_like_text"
+  },
+  "query_latency_scope": "warm embeddings and exact database rank of up to 20 effective clauses over loopback",
+  "database_checks": [
+    "reader_write_denied",
+    "policy_accounts_denied_erp_access",
+    "invalid_republish_rolled_back"
+  ],
+  "default_model": "minilm",
+  "models": {
+    "minilm": {
+      "repository": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "model_sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+      "tokenizer_sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "recall_at_5": 1.0,
+      "relevant_hits": 44,
+      "relevant_cases": 44,
+      "precedence_passes": 15,
+      "precedence_cases": 15,
+      "quarantine_passes": 1,
+      "quarantine_cases": 1,
+      "query_p50_ms": 7.29,
+      "query_p95_ms": 9.97,
+      "cases": [
+        {
+          "case": "ret-01",
+          "top5": [
+            "CT-001-BASE \u00a71.1",
+            "CT-001-BASE \u00a73.1",
+            "CT-001-BASE \u00a72.1",
+            "CT-001-BASE \u00a76.1",
+            "CT-001-BASE \u00a75.1"
+          ],
+          "expected": "CT-001-BASE \u00a71.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 16.492
+        },
+        {
+          "case": "ret-02",
+          "top5": [
+            "CT-001-AMD1 \u00a71.1",
+            "CT-001-BASE \u00a73.1",
+            "CT-001-BASE \u00a77.1",
+            "CT-001-BASE \u00a711.1",
+            "CT-001-BASE \u00a79.1"
+          ],
+          "expected": "CT-001-AMD1 \u00a71.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 8.222
+        },
+        {
+          "case": "ret-03",
+          "top5": [
+            "CT-001-AMD2 \u00a71.1",
+            "CT-001-BASE \u00a711.1",
+            "CT-001-BASE \u00a712.1",
+            "CT-001-BASE \u00a73.1",
+            "CT-001-BASE \u00a72.1"
+          ],
+          "expected": "CT-001-AMD2 \u00a71.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 8.463
+        },
+        {
+          "case": "ret-04",
+          "top5": [
+            "CT-001-BASE \u00a72.1",
+            "CT-001-BASE \u00a78.1",
+            "CT-001-BASE \u00a76.1",
+            "CT-001-BASE \u00a77.1",
+            "CT-001-AMD1 \u00a75.1"
+          ],
+          "expected": "CT-001-BASE \u00a72.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 10.373
+        },
+        {
+          "case": "ret-05",
+          "top5": [
+            "CT-001-BASE \u00a712.1",
+            "CT-001-AMD1 \u00a75.1",
+            "CT-001-BASE \u00a78.1",
+            "CT-001-BASE \u00a711.1",
+            "CT-001-BASE \u00a77.1"
+          ],
+          "expected": "CT-001-AMD1 \u00a75.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 8.028
+        },
+        {
+          "case": "ret-06",
+          "top5": [
+            "CT-001-BASE \u00a75.1",
+            "CT-001-BASE \u00a77.1",
+            "CT-001-BASE \u00a712.1",
+            "CT-001-BASE \u00a76.1",
+            "CT-001-BASE \u00a73.1"
+          ],
+          "expected": "CT-001-BASE \u00a75.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 7.287
+        },
+        {
+          "case": "ret-07",
+          "top5": [
+            "CT-002-BASE \u00a712.1",
+            "CT-002-AMD1 \u00a75.1",
+            "CT-002-BASE \u00a76.1",
+            "CT-002-BASE \u00a78.1",
+            "CT-002-BASE \u00a73.1"
+          ],
+          "expected": "CT-002-AMD1 \u00a75.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 7.575
+        },
+        {
+          "case": "ret-08",
+          "top5": [
+            "CT-002-BASE \u00a73.1",
+            "CT-002-AMD1 \u00a71.1",
+            "CT-002-BASE \u00a711.1",
+            "CT-002-BASE \u00a77.1",
+            "CT-002-BASE \u00a72.1"
+          ],
+          "expected": "CT-002-BASE \u00a73.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 7.784
+        },
+        {
+          "case": "ret-09",
+          "top5": [
+            "CT-002-BASE \u00a71.1",
+            "CT-002-BASE \u00a73.1",
+            "CT-002-BASE \u00a72.1",
+            "CT-002-BASE \u00a77.1",
+            "CT-002-BASE \u00a78.1"
+          ],
+          "expected": "CT-002-BASE \u00a71.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 6.695
+        },
+        {
+          "case": "ret-10",
+          "top5": [
+            "CT-003-AMD1 \u00a71.1",
+            "CT-003-BASE \u00a73.1",
+            "CT-003-BASE \u00a76.1",
+            "CT-003-AMD1 \u00a75.1",
+            "CT-003-BASE \u00a77.1"
+          ],
+          "expected": "CT-003-AMD1 \u00a71.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 8.813
+        },
+        {
+          "case": "ret-11",
+          "top5": [
+            "CT-003-BASE \u00a76.1",
+            "CT-003-AMD1 \u00a75.1",
+            "CT-003-BASE \u00a73.1",
+            "CT-003-BASE \u00a712.1",
+            "CT-003-BASE \u00a77.1"
+          ],
+          "expected": "CT-003-BASE \u00a76.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 7.398
+        },
+        {
+          "case": "ret-12",
+          "top5": [
+            "CT-003-BASE \u00a77.1",
+            "CT-003-BASE \u00a78.1",
+            "CT-003-BASE \u00a711.1",
+            "CT-003-BASE \u00a72.1",
+            "CT-003-AMD1 \u00a71.1"
+          ],
+          "expected": "CT-003-BASE \u00a77.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 6.393
+        },
+        {
+          "case": "ret-13",
+          "top5": [
+            "CT-004-AMD1 \u00a71.1",
+            "CT-004-BASE \u00a73.1",
+            "CT-004-BASE \u00a72.1",
+            "CT-004-BASE \u00a711.1",
+            "CT-004-BASE \u00a76.1"
+          ],
+          "expected": "CT-004-AMD1 \u00a71.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 6.295
+        },
+        {
+          "case": "ret-14",
+          "top5": [
+            "CT-004-BASE \u00a74.1",
+            "CT-004-BASE \u00a73.1",
+            "CT-004-BASE \u00a76.1",
+            "CT-004-BASE \u00a72.1",
+            "CT-004-AMD1 \u00a71.1"
+          ],
+          "expected": "CT-004-BASE \u00a74.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 7.551
+        },
+        {
+          "case": "ret-15",
+          "top5": [
+            "CT-004-BASE \u00a79.1",
+            "CT-004-BASE \u00a77.1",
+            "CT-004-BASE \u00a74.1",
+            "CT-004-BASE \u00a76.1",
+            "CT-004-BASE \u00a712.1"
+          ],
+          "expected": "CT-004-BASE \u00a79.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 9.26
+        },
+        {
+          "case": "ret-16",
+          "top5": [
+            "CT-005-BASE \u00a71.1",
+            "CT-005-BASE \u00a79.1",
+            "CT-005-BASE \u00a76.1",
+            "CT-005-BASE \u00a77.1",
+            "CT-005-BASE \u00a78.1"
+          ],
+          "expected": "CT-005-BASE \u00a71.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 6.752
+        },
+        {
+          "case": "ret-17",
+          "top5": [
+            "CT-005-AMD1 \u00a75.1",
+            "CT-005-BASE \u00a712.1",
+            "CT-005-BASE \u00a77.1",
+            "CT-005-BASE \u00a73.1",
+            "CT-005-BASE \u00a76.1"
+          ],
+          "expected": "CT-005-AMD1 \u00a75.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 6.277
+        },
+        {
+          "case": "ret-18",
+          "top5": [
+            "CT-005-BASE \u00a710.1",
+            "CT-005-BASE \u00a712.1",
+            "CT-005-BASE \u00a79.1",
+            "CT-005-AMD1 \u00a75.1",
+            "CT-005-BASE \u00a77.1"
+          ],
+          "expected": "CT-005-BASE \u00a710.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 5.609
+        },
+        {
+          "case": "ret-19",
+          "top5": [
+            "CT-006-BASE \u00a73.1",
+            "CT-006-BASE \u00a71.1",
+            "CT-006-BASE \u00a711.1",
+            "CT-006-BASE \u00a72.1",
+            "CT-006-BASE \u00a74.1"
+          ],
+          "expected": "CT-006-BASE \u00a73.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 8.128
+        },
+        {
+          "case": "ret-20",
+          "top5": [
+            "CT-007-BASE \u00a73.1",
+            "CT-007-BASE \u00a71.1",
+            "CT-007-BASE \u00a711.1",
+            "CT-007-BASE \u00a72.1",
+            "CT-007-BASE \u00a74.1"
+          ],
+          "expected": "CT-007-BASE \u00a73.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 8.072
+        },
+        {
+          "case": "ret-21",
+          "top5": [
+            "CT-006-BASE \u00a711.1",
+            "CT-006-BASE \u00a71.1",
+            "CT-006-BASE \u00a78.1",
+            "CT-006-BASE \u00a77.1",
+            "CT-006-BASE \u00a79.1"
+          ],
+          "expected": "CT-006-BASE \u00a711.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 8.683
+        },
+        {
+          "case": "ret-22",
+          "top5": [
+            "CT-006-BASE \u00a712.1",
+            "CT-006-BASE \u00a78.1",
+            "CT-006-BASE \u00a75.1",
+            "CT-006-BASE \u00a76.1",
+            "CT-006-BASE \u00a710.1"
+          ],
+          "expected": "CT-006-BASE \u00a712.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 7.288
+        },
+        {
+          "case": "ret-23",
+          "top5": [
+            "CT-007-BASE \u00a78.1",
+            "CT-007-BASE \u00a712.1",
+            "CT-007-BASE \u00a75.1",
+            "CT-007-BASE \u00a79.1",
+            "CT-007-BASE \u00a76.1"
+          ],
+          "expected": "CT-007-BASE \u00a78.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 8.004
+        },
+        {
+          "case": "ret-24",
+          "top5": [
+            "CT-007-BASE \u00a79.1",
+            "CT-007-BASE \u00a77.1",
+            "CT-007-BASE \u00a76.1",
+            "CT-007-BASE \u00a712.1",
+            "CT-007-BASE \u00a74.1"
+          ],
+          "expected": "CT-007-BASE \u00a79.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 8.602
+        },
+        {
+          "case": "ret-25",
+          "top5": [
+            "CT-008-BASE \u00a710.1",
+            "CT-008-BASE \u00a72.1",
+            "CT-008-BASE \u00a79.1",
+            "CT-008-BASE \u00a77.1",
+            "CT-008-BASE \u00a78.1"
+          ],
+          "expected": "CT-008-BASE \u00a710.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 9.966
+        },
+        {
+          "case": "ret-26",
+          "top5": [
+            "CT-008-BASE \u00a76.1",
+            "CT-008-BASE \u00a72.1",
+            "CT-008-BASE \u00a71.1",
+            "CT-008-BASE \u00a77.1",
+            "CT-008-BASE \u00a74.1"
+          ],
+          "expected": "CT-008-BASE \u00a72.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 6.096
+        },
+        {
+          "case": "ret-27",
+          "top5": [
+            "CT-008-BASE \u00a77.1",
+            "CT-008-BASE \u00a76.1",
+            "CT-008-BASE \u00a712.1",
+            "CT-008-BASE \u00a75.1",
+            "CT-008-BASE \u00a73.1"
+          ],
+          "expected": "CT-008-BASE \u00a76.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 5.591
+        },
+        {
+          "case": "ret-28",
+          "top5": [
+            "CT-009-BASE \u00a712.1",
+            "CT-009-BASE \u00a75.1",
+            "CT-009-BASE \u00a76.1",
+            "CT-009-BASE \u00a77.1",
+            "CT-009-BASE \u00a78.1"
+          ],
+          "expected": "CT-009-BASE \u00a75.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 7.088
+        },
+        {
+          "case": "ret-29",
+          "top5": [
+            "CT-009-BASE \u00a74.1",
+            "CT-009-BASE \u00a73.1",
+            "CT-009-BASE \u00a76.1",
+            "CT-009-BASE \u00a71.1",
+            "CT-009-BASE \u00a77.1"
+          ],
+          "expected": "CT-009-BASE \u00a74.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 8.626
+        },
+        {
+          "case": "ret-30",
+          "top5": [
+            "CT-009-BASE \u00a77.1",
+            "CT-009-BASE \u00a78.1",
+            "CT-009-BASE \u00a75.1",
+            "CT-009-BASE \u00a76.1",
+            "CT-009-BASE \u00a72.1"
+          ],
+          "expected": "CT-009-BASE \u00a77.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 7.659
+        },
+        {
+          "case": "ret-31",
+          "top5": [
+            "CT-010-BASE \u00a71.1",
+            "CT-010-BASE \u00a72.1",
+            "CT-010-BASE \u00a711.1",
+            "CT-010-BASE \u00a73.1",
+            "CT-010-BASE \u00a77.1"
+          ],
+          "expected": "CT-010-BASE \u00a71.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 5.976
+        },
+        {
+          "case": "ret-32",
+          "top5": [
+            "CT-010-BASE \u00a711.1",
+            "CT-010-BASE \u00a73.1",
+            "CT-010-BASE \u00a71.1",
+            "CT-010-BASE \u00a78.1",
+            "CT-010-BASE \u00a74.1"
+          ],
+          "expected": "CT-010-BASE \u00a711.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 5.966
+        },
+        {
+          "case": "ret-33",
+          "top5": [
+            "CT-010-BASE \u00a712.1",
+            "CT-010-BASE \u00a710.1",
+            "CT-010-BASE \u00a79.1",
+            "CT-010-BASE \u00a78.1",
+            "CT-010-BASE \u00a75.1"
+          ],
+          "expected": "CT-010-BASE \u00a712.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 6.056
+        },
+        {
+          "case": "ret-34",
+          "top5": [
+            "CT-011-BASE \u00a78.1",
+            "CT-011-BASE \u00a77.1",
+            "CT-011-BASE \u00a712.1",
+            "CT-011-BASE \u00a75.1",
+            "CT-011-BASE \u00a76.1"
+          ],
+          "expected": "CT-011-BASE \u00a78.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 7.36
+        },
+        {
+          "case": "ret-35",
+          "top5": [
+            "CT-011-BASE \u00a73.1",
+            "CT-011-BASE \u00a71.1",
+            "CT-011-BASE \u00a75.1",
+            "CT-011-BASE \u00a72.1",
+            "CT-011-BASE \u00a77.1"
+          ],
+          "expected": "CT-011-BASE \u00a73.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 8.206
+        },
+        {
+          "case": "ret-36",
+          "top5": [
+            "CT-012-BASE \u00a72.1",
+            "CT-012-BASE \u00a77.1",
+            "CT-012-BASE \u00a76.1",
+            "CT-012-BASE \u00a75.1",
+            "CT-012-BASE \u00a73.1"
+          ],
+          "expected": "CT-012-BASE \u00a72.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 8.657
+        },
+        {
+          "case": "ret-37",
+          "top5": [
+            "CT-012-BASE \u00a79.1",
+            "CT-012-BASE \u00a77.1",
+            "CT-012-BASE \u00a712.1",
+            "CT-012-BASE \u00a76.1",
+            "CT-012-BASE \u00a78.1"
+          ],
+          "expected": "CT-012-BASE \u00a79.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 5.98
+        },
+        {
+          "case": "ret-38",
+          "top5": [
+            "CT-013-BASE \u00a710.1",
+            "CT-013-BASE \u00a712.1",
+            "CT-013-BASE \u00a72.1",
+            "CT-013-BASE \u00a77.1",
+            "CT-013-BASE \u00a79.1"
+          ],
+          "expected": "CT-013-BASE \u00a710.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 5.869
+        },
+        {
+          "case": "ret-39",
+          "top5": [
+            "CT-013-BASE \u00a77.1",
+            "CT-013-BASE \u00a75.1",
+            "CT-013-BASE \u00a76.1",
+            "CT-013-BASE \u00a72.1",
+            "CT-013-BASE \u00a73.1"
+          ],
+          "expected": "CT-013-BASE \u00a77.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 5.777
+        },
+        {
+          "case": "ret-40",
+          "top5": [
+            "CT-014-BASE \u00a76.1",
+            "CT-014-BASE \u00a75.1",
+            "CT-014-BASE \u00a72.1",
+            "CT-014-BASE \u00a712.1",
+            "CT-014-BASE \u00a71.1"
+          ],
+          "expected": "CT-014-BASE \u00a76.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 5.674
+        },
+        {
+          "case": "ret-41",
+          "top5": [
+            "CT-014-BASE \u00a712.1",
+            "CT-014-BASE \u00a75.1",
+            "CT-014-BASE \u00a76.1",
+            "CT-014-BASE \u00a72.1",
+            "CT-014-BASE \u00a77.1"
+          ],
+          "expected": "CT-014-BASE \u00a712.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 5.571
+        },
+        {
+          "case": "ret-42",
+          "top5": [
+            "CT-015-BASE \u00a73.1",
+            "CT-015-BASE \u00a72.1",
+            "CT-015-BASE \u00a71.1",
+            "CT-015-BASE \u00a78.1",
+            "CT-015-BASE \u00a75.1"
+          ],
+          "expected": "CT-015-BASE \u00a73.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 5.624
+        },
+        {
+          "case": "ret-43",
+          "top5": [
+            "CT-015-BASE \u00a72.1",
+            "CT-015-BASE \u00a71.1",
+            "CT-015-BASE \u00a78.1",
+            "CT-015-BASE \u00a75.1",
+            "CT-015-BASE \u00a711.1"
+          ],
+          "expected": null,
+          "recall_hit": null,
+          "precedence_pass": true,
+          "quarantine_pass": true,
+          "candidate_count": 11,
+          "elapsed_ms": 5.395
+        },
+        {
+          "case": "ret-44",
+          "top5": [
+            "CT-015-BASE \u00a76.1",
+            "CT-015-BASE \u00a712.1",
+            "CT-015-BASE \u00a79.1",
+            "CT-015-BASE \u00a77.1",
+            "CT-015-BASE \u00a75.1"
+          ],
+          "expected": "CT-015-BASE \u00a76.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 11,
+          "elapsed_ms": 5.926
+        },
+        {
+          "case": "ret-45",
+          "top5": [
+            "CT-014-BASE \u00a73.1",
+            "CT-014-BASE \u00a71.1",
+            "CT-014-BASE \u00a77.1",
+            "CT-014-BASE \u00a72.1",
+            "CT-014-BASE \u00a74.1"
+          ],
+          "expected": "CT-014-BASE \u00a73.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 6.994
+        }
+      ]
+    },
+    "bge": {
+      "repository": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "model_sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+      "tokenizer_sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "recall_at_5": 1.0,
+      "relevant_hits": 44,
+      "relevant_cases": 44,
+      "precedence_passes": 15,
+      "precedence_cases": 15,
+      "quarantine_passes": 1,
+      "quarantine_cases": 1,
+      "query_p50_ms": 13.44,
+      "query_p95_ms": 19.87,
+      "cases": [
+        {
+          "case": "ret-01",
+          "top5": [
+            "CT-001-BASE \u00a71.1",
+            "CT-001-BASE \u00a712.1",
+            "CT-001-BASE \u00a75.1",
+            "CT-001-BASE \u00a76.1",
+            "CT-001-BASE \u00a78.1"
+          ],
+          "expected": "CT-001-BASE \u00a71.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 17.758
+        },
+        {
+          "case": "ret-02",
+          "top5": [
+            "CT-001-AMD1 \u00a71.1",
+            "CT-001-BASE \u00a79.1",
+            "CT-001-BASE \u00a72.1",
+            "CT-001-AMD1 \u00a75.1",
+            "CT-001-BASE \u00a73.1"
+          ],
+          "expected": "CT-001-AMD1 \u00a71.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 11.488
+        },
+        {
+          "case": "ret-03",
+          "top5": [
+            "CT-001-AMD2 \u00a71.1",
+            "CT-001-BASE \u00a712.1",
+            "CT-001-AMD1 \u00a75.1",
+            "CT-001-BASE \u00a711.1",
+            "CT-001-BASE \u00a72.1"
+          ],
+          "expected": "CT-001-AMD2 \u00a71.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 12.077
+        },
+        {
+          "case": "ret-04",
+          "top5": [
+            "CT-001-BASE \u00a72.1",
+            "CT-001-BASE \u00a78.1",
+            "CT-001-AMD2 \u00a71.1",
+            "CT-001-BASE \u00a77.1",
+            "CT-001-BASE \u00a712.1"
+          ],
+          "expected": "CT-001-BASE \u00a72.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 14.206
+        },
+        {
+          "case": "ret-05",
+          "top5": [
+            "CT-001-AMD1 \u00a75.1",
+            "CT-001-BASE \u00a712.1",
+            "CT-001-BASE \u00a78.1",
+            "CT-001-BASE \u00a73.1",
+            "CT-001-BASE \u00a77.1"
+          ],
+          "expected": "CT-001-AMD1 \u00a75.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 11.762
+        },
+        {
+          "case": "ret-06",
+          "top5": [
+            "CT-001-BASE \u00a75.1",
+            "CT-001-BASE \u00a76.1",
+            "CT-001-BASE \u00a77.1",
+            "CT-001-BASE \u00a712.1",
+            "CT-001-BASE \u00a73.1"
+          ],
+          "expected": "CT-001-BASE \u00a75.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 11.091
+        },
+        {
+          "case": "ret-07",
+          "top5": [
+            "CT-002-BASE \u00a712.1",
+            "CT-002-AMD1 \u00a75.1",
+            "CT-002-BASE \u00a73.1",
+            "CT-002-BASE \u00a76.1",
+            "CT-002-BASE \u00a78.1"
+          ],
+          "expected": "CT-002-AMD1 \u00a75.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 12.095
+        },
+        {
+          "case": "ret-08",
+          "top5": [
+            "CT-002-BASE \u00a73.1",
+            "CT-002-AMD1 \u00a71.1",
+            "CT-002-AMD1 \u00a75.1",
+            "CT-002-BASE \u00a76.1",
+            "CT-002-BASE \u00a711.1"
+          ],
+          "expected": "CT-002-BASE \u00a73.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 13.202
+        },
+        {
+          "case": "ret-09",
+          "top5": [
+            "CT-002-BASE \u00a71.1",
+            "CT-002-BASE \u00a72.1",
+            "CT-002-BASE \u00a711.1",
+            "CT-002-BASE \u00a73.1",
+            "CT-002-BASE \u00a74.1"
+          ],
+          "expected": "CT-002-BASE \u00a71.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 15.209
+        },
+        {
+          "case": "ret-10",
+          "top5": [
+            "CT-003-AMD1 \u00a71.1",
+            "CT-003-BASE \u00a712.1",
+            "CT-003-AMD1 \u00a75.1",
+            "CT-003-BASE \u00a711.1",
+            "CT-003-BASE \u00a76.1"
+          ],
+          "expected": "CT-003-AMD1 \u00a71.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 18.051
+        },
+        {
+          "case": "ret-11",
+          "top5": [
+            "CT-003-BASE \u00a76.1",
+            "CT-003-AMD1 \u00a75.1",
+            "CT-003-BASE \u00a712.1",
+            "CT-003-BASE \u00a74.1",
+            "CT-003-BASE \u00a72.1"
+          ],
+          "expected": "CT-003-BASE \u00a76.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 12.54
+        },
+        {
+          "case": "ret-12",
+          "top5": [
+            "CT-003-BASE \u00a78.1",
+            "CT-003-BASE \u00a77.1",
+            "CT-003-AMD1 \u00a71.1",
+            "CT-003-BASE \u00a711.1",
+            "CT-003-BASE \u00a72.1"
+          ],
+          "expected": "CT-003-BASE \u00a77.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 12.11
+        },
+        {
+          "case": "ret-13",
+          "top5": [
+            "CT-004-AMD1 \u00a71.1",
+            "CT-004-BASE \u00a72.1",
+            "CT-004-BASE \u00a74.1",
+            "CT-004-BASE \u00a712.1",
+            "CT-004-BASE \u00a710.1"
+          ],
+          "expected": "CT-004-AMD1 \u00a71.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 11.622
+        },
+        {
+          "case": "ret-14",
+          "top5": [
+            "CT-004-BASE \u00a74.1",
+            "CT-004-AMD1 \u00a71.1",
+            "CT-004-BASE \u00a76.1",
+            "CT-004-BASE \u00a73.1",
+            "CT-004-BASE \u00a711.1"
+          ],
+          "expected": "CT-004-BASE \u00a74.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 12.145
+        },
+        {
+          "case": "ret-15",
+          "top5": [
+            "CT-004-BASE \u00a79.1",
+            "CT-004-AMD1 \u00a75.1",
+            "CT-004-BASE \u00a77.1",
+            "CT-004-BASE \u00a711.1",
+            "CT-004-BASE \u00a712.1"
+          ],
+          "expected": "CT-004-BASE \u00a79.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 13.438
+        },
+        {
+          "case": "ret-16",
+          "top5": [
+            "CT-005-BASE \u00a71.1",
+            "CT-005-BASE \u00a76.1",
+            "CT-005-BASE \u00a72.1",
+            "CT-005-BASE \u00a711.1",
+            "CT-005-BASE \u00a78.1"
+          ],
+          "expected": "CT-005-BASE \u00a71.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 12.07
+        },
+        {
+          "case": "ret-17",
+          "top5": [
+            "CT-005-AMD1 \u00a75.1",
+            "CT-005-BASE \u00a712.1",
+            "CT-005-BASE \u00a73.1",
+            "CT-005-BASE \u00a77.1",
+            "CT-005-BASE \u00a76.1"
+          ],
+          "expected": "CT-005-AMD1 \u00a75.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 12.398
+        },
+        {
+          "case": "ret-18",
+          "top5": [
+            "CT-005-BASE \u00a710.1",
+            "CT-005-BASE \u00a712.1",
+            "CT-005-AMD1 \u00a75.1",
+            "CT-005-AMD1 \u00a71.1",
+            "CT-005-BASE \u00a76.1"
+          ],
+          "expected": "CT-005-BASE \u00a710.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 11.037
+        },
+        {
+          "case": "ret-19",
+          "top5": [
+            "CT-006-BASE \u00a73.1",
+            "CT-006-BASE \u00a75.1",
+            "CT-006-BASE \u00a71.1",
+            "CT-006-BASE \u00a72.1",
+            "CT-006-BASE \u00a76.1"
+          ],
+          "expected": "CT-006-BASE \u00a73.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 11.937
+        },
+        {
+          "case": "ret-20",
+          "top5": [
+            "CT-007-BASE \u00a73.1",
+            "CT-007-BASE \u00a75.1",
+            "CT-007-BASE \u00a71.1",
+            "CT-007-BASE \u00a711.1",
+            "CT-007-BASE \u00a72.1"
+          ],
+          "expected": "CT-007-BASE \u00a73.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 11.811
+        },
+        {
+          "case": "ret-21",
+          "top5": [
+            "CT-006-BASE \u00a711.1",
+            "CT-006-BASE \u00a71.1",
+            "CT-006-BASE \u00a72.1",
+            "CT-006-BASE \u00a75.1",
+            "CT-006-BASE \u00a73.1"
+          ],
+          "expected": "CT-006-BASE \u00a711.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 12.96
+        },
+        {
+          "case": "ret-22",
+          "top5": [
+            "CT-006-BASE \u00a712.1",
+            "CT-006-BASE \u00a79.1",
+            "CT-006-BASE \u00a75.1",
+            "CT-006-BASE \u00a78.1",
+            "CT-006-BASE \u00a710.1"
+          ],
+          "expected": "CT-006-BASE \u00a712.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 11.354
+        },
+        {
+          "case": "ret-23",
+          "top5": [
+            "CT-007-BASE \u00a78.1",
+            "CT-007-BASE \u00a75.1",
+            "CT-007-BASE \u00a712.1",
+            "CT-007-BASE \u00a79.1",
+            "CT-007-BASE \u00a73.1"
+          ],
+          "expected": "CT-007-BASE \u00a78.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 11.822
+        },
+        {
+          "case": "ret-24",
+          "top5": [
+            "CT-007-BASE \u00a79.1",
+            "CT-007-BASE \u00a77.1",
+            "CT-007-BASE \u00a76.1",
+            "CT-007-BASE \u00a710.1",
+            "CT-007-BASE \u00a78.1"
+          ],
+          "expected": "CT-007-BASE \u00a79.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 13.112
+        },
+        {
+          "case": "ret-25",
+          "top5": [
+            "CT-008-BASE \u00a710.1",
+            "CT-008-BASE \u00a72.1",
+            "CT-008-BASE \u00a79.1",
+            "CT-008-BASE \u00a75.1",
+            "CT-008-BASE \u00a712.1"
+          ],
+          "expected": "CT-008-BASE \u00a710.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 13.904
+        },
+        {
+          "case": "ret-26",
+          "top5": [
+            "CT-008-BASE \u00a72.1",
+            "CT-008-BASE \u00a76.1",
+            "CT-008-BASE \u00a71.1",
+            "CT-008-BASE \u00a77.1",
+            "CT-008-BASE \u00a75.1"
+          ],
+          "expected": "CT-008-BASE \u00a72.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 12.291
+        },
+        {
+          "case": "ret-27",
+          "top5": [
+            "CT-008-BASE \u00a75.1",
+            "CT-008-BASE \u00a712.1",
+            "CT-008-BASE \u00a73.1",
+            "CT-008-BASE \u00a76.1",
+            "CT-008-BASE \u00a71.1"
+          ],
+          "expected": "CT-008-BASE \u00a76.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 16.514
+        },
+        {
+          "case": "ret-28",
+          "top5": [
+            "CT-009-BASE \u00a75.1",
+            "CT-009-BASE \u00a712.1",
+            "CT-009-BASE \u00a76.1",
+            "CT-009-BASE \u00a73.1",
+            "CT-009-BASE \u00a79.1"
+          ],
+          "expected": "CT-009-BASE \u00a75.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 19.307
+        },
+        {
+          "case": "ret-29",
+          "top5": [
+            "CT-009-BASE \u00a74.1",
+            "CT-009-BASE \u00a711.1",
+            "CT-009-BASE \u00a73.1",
+            "CT-009-BASE \u00a71.1",
+            "CT-009-BASE \u00a77.1"
+          ],
+          "expected": "CT-009-BASE \u00a74.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 20.216
+        },
+        {
+          "case": "ret-30",
+          "top5": [
+            "CT-009-BASE \u00a77.1",
+            "CT-009-BASE \u00a75.1",
+            "CT-009-BASE \u00a78.1",
+            "CT-009-BASE \u00a72.1",
+            "CT-009-BASE \u00a79.1"
+          ],
+          "expected": "CT-009-BASE \u00a77.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 18.266
+        },
+        {
+          "case": "ret-31",
+          "top5": [
+            "CT-010-BASE \u00a71.1",
+            "CT-010-BASE \u00a72.1",
+            "CT-010-BASE \u00a711.1",
+            "CT-010-BASE \u00a77.1",
+            "CT-010-BASE \u00a75.1"
+          ],
+          "expected": "CT-010-BASE \u00a71.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 16.773
+        },
+        {
+          "case": "ret-32",
+          "top5": [
+            "CT-010-BASE \u00a711.1",
+            "CT-010-BASE \u00a75.1",
+            "CT-010-BASE \u00a71.1",
+            "CT-010-BASE \u00a78.1",
+            "CT-010-BASE \u00a73.1"
+          ],
+          "expected": "CT-010-BASE \u00a711.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 16.56
+        },
+        {
+          "case": "ret-33",
+          "top5": [
+            "CT-010-BASE \u00a712.1",
+            "CT-010-BASE \u00a710.1",
+            "CT-010-BASE \u00a75.1",
+            "CT-010-BASE \u00a711.1",
+            "CT-010-BASE \u00a72.1"
+          ],
+          "expected": "CT-010-BASE \u00a712.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 17.936
+        },
+        {
+          "case": "ret-34",
+          "top5": [
+            "CT-011-BASE \u00a78.1",
+            "CT-011-BASE \u00a77.1",
+            "CT-011-BASE \u00a75.1",
+            "CT-011-BASE \u00a712.1",
+            "CT-011-BASE \u00a72.1"
+          ],
+          "expected": "CT-011-BASE \u00a78.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 16.637
+        },
+        {
+          "case": "ret-35",
+          "top5": [
+            "CT-011-BASE \u00a73.1",
+            "CT-011-BASE \u00a71.1",
+            "CT-011-BASE \u00a75.1",
+            "CT-011-BASE \u00a72.1",
+            "CT-011-BASE \u00a77.1"
+          ],
+          "expected": "CT-011-BASE \u00a73.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 19.487
+        },
+        {
+          "case": "ret-36",
+          "top5": [
+            "CT-012-BASE \u00a72.1",
+            "CT-012-BASE \u00a77.1",
+            "CT-012-BASE \u00a71.1",
+            "CT-012-BASE \u00a76.1",
+            "CT-012-BASE \u00a712.1"
+          ],
+          "expected": "CT-012-BASE \u00a72.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 19.867
+        },
+        {
+          "case": "ret-37",
+          "top5": [
+            "CT-012-BASE \u00a79.1",
+            "CT-012-BASE \u00a712.1",
+            "CT-012-BASE \u00a710.1",
+            "CT-012-BASE \u00a77.1",
+            "CT-012-BASE \u00a75.1"
+          ],
+          "expected": "CT-012-BASE \u00a79.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 19.413
+        },
+        {
+          "case": "ret-38",
+          "top5": [
+            "CT-013-BASE \u00a710.1",
+            "CT-013-BASE \u00a712.1",
+            "CT-013-BASE \u00a72.1",
+            "CT-013-BASE \u00a79.1",
+            "CT-013-BASE \u00a78.1"
+          ],
+          "expected": "CT-013-BASE \u00a710.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 14.656
+        },
+        {
+          "case": "ret-39",
+          "top5": [
+            "CT-013-BASE \u00a77.1",
+            "CT-013-BASE \u00a75.1",
+            "CT-013-BASE \u00a76.1",
+            "CT-013-BASE \u00a72.1",
+            "CT-013-BASE \u00a73.1"
+          ],
+          "expected": "CT-013-BASE \u00a77.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 12.102
+        },
+        {
+          "case": "ret-40",
+          "top5": [
+            "CT-014-BASE \u00a76.1",
+            "CT-014-BASE \u00a75.1",
+            "CT-014-BASE \u00a73.1",
+            "CT-014-BASE \u00a72.1",
+            "CT-014-BASE \u00a712.1"
+          ],
+          "expected": "CT-014-BASE \u00a76.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 15.743
+        },
+        {
+          "case": "ret-41",
+          "top5": [
+            "CT-014-BASE \u00a712.1",
+            "CT-014-BASE \u00a75.1",
+            "CT-014-BASE \u00a710.1",
+            "CT-014-BASE \u00a72.1",
+            "CT-014-BASE \u00a76.1"
+          ],
+          "expected": "CT-014-BASE \u00a712.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 17.961
+        },
+        {
+          "case": "ret-42",
+          "top5": [
+            "CT-015-BASE \u00a73.1",
+            "CT-015-BASE \u00a72.1",
+            "CT-015-BASE \u00a71.1",
+            "CT-015-BASE \u00a75.1",
+            "CT-015-BASE \u00a76.1"
+          ],
+          "expected": "CT-015-BASE \u00a73.1",
+          "recall_hit": true,
+          "precedence_pass": true,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 17.172
+        },
+        {
+          "case": "ret-43",
+          "top5": [
+            "CT-015-BASE \u00a72.1",
+            "CT-015-BASE \u00a71.1",
+            "CT-015-BASE \u00a75.1",
+            "CT-015-BASE \u00a76.1",
+            "CT-015-BASE \u00a711.1"
+          ],
+          "expected": null,
+          "recall_hit": null,
+          "precedence_pass": true,
+          "quarantine_pass": true,
+          "candidate_count": 11,
+          "elapsed_ms": 11.564
+        },
+        {
+          "case": "ret-44",
+          "top5": [
+            "CT-015-BASE \u00a76.1",
+            "CT-015-BASE \u00a712.1",
+            "CT-015-BASE \u00a75.1",
+            "CT-015-BASE \u00a79.1",
+            "CT-015-BASE \u00a77.1"
+          ],
+          "expected": "CT-015-BASE \u00a76.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 11,
+          "elapsed_ms": 13.816
+        },
+        {
+          "case": "ret-45",
+          "top5": [
+            "CT-014-BASE \u00a73.1",
+            "CT-014-BASE \u00a75.1",
+            "CT-014-BASE \u00a71.1",
+            "CT-014-BASE \u00a72.1",
+            "CT-014-BASE \u00a77.1"
+          ],
+          "expected": "CT-014-BASE \u00a73.1",
+          "recall_hit": true,
+          "precedence_pass": null,
+          "quarantine_pass": null,
+          "candidate_count": 12,
+          "elapsed_ms": 20.934
+        }
+      ]
+    }
+  }
+}

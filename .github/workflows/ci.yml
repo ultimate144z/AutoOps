@@ -24,4 +24,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version-file: .python-version
+      - run: >-
+          python -m pip install --require-hashes --only-binary=:all:
+          -r services/autoops/contract-requirements.lock -r services/autoops/workflow-requirements.lock
       - run: make test PYTHON=python
+      - run: make eval-det eval-adv PYTHON=python EVAL_REFERENCE="--reference docs/benchmarks/workflow-dev-deterministic.json"

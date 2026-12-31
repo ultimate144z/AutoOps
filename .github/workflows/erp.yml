@@ -30,3 +30,9 @@ jobs:
       - run: dotnet restore services/erp-sim/ErpSim.csproj --locked-mode
       - run: dotnet build services/erp-sim/ErpSim.csproj --no-restore --configuration Release
       - run: python scripts/test_erp.py
+      - run: >-
+          python -m pip install --require-hashes --only-binary=:all:
+          -r services/autoops/contract-requirements.lock -r services/autoops/workflow-requirements.lock
+      - run: python -m scripts.test_approvals --postgres-bin /usr/lib/postgresql/16/bin
+      - run: python -m scripts.test_cases --postgres-bin /usr/lib/postgresql/16/bin
+      - run: python -m scripts.demo_local --smoke --postgres-bin /usr/lib/postgresql/16/bin

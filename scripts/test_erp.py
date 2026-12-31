@@ -76,8 +76,11 @@ class ErpServer:
                 stdout=log, stderr=subprocess.STDOUT, timeout=45,
             )
         if result.returncode:
-            details = self.redact(log_path.read_text(encoding="utf-8", errors="replace"))
-            raise RuntimeError(f"Native PostgreSQL command {program} failed.\n{details[-2500:]}")
+            details = log_path.read_text(encoding="utf-8", errors="replace")
+            server_log = self.directory / "postgres-server.log"
+            if program == "pg_ctl" and server_log.is_file():
+                details += server_log.read_text(encoding="utf-8", errors="replace")
+            raise RuntimeError(f"Native PostgreSQL command {program} failed.\n{self.redact(details)[-2500:]}")
 
     def start_native(self) -> int:
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
@@ -95,7 +98,8 @@ class ErpServer:
         self.run_native(
             "pg_ctl", "start", "-D", str(self.data_directory), "-w", "-t", "25",
             "-l", str(self.directory / "postgres-server.log"),
-            "-o", f"-h 127.0.0.1 -p {db_port} -c shared_buffers=24MB -c max_connections=20",
+            # Ubuntu's build puts a Unix socket in a system folder that other accounts cannot write to. Only TCP is used.
+            "-o", f"-h 127.0.0.1 -p {db_port} -c unix_socket_directories= -c shared_buffers=24MB -c max_connections=20",
         )
         self.environment.update({
             "PGHOST": "127.0.0.1", "PGPORT": str(db_port), "PGUSER": "autoops_migrator",
@@ -145,9 +149,10 @@ class ErpServer:
         raise RuntimeError(f"ERP did not become ready.\n{details[-3500:]}")
 
     def redact(self, text: str) -> str:
-        for key in ("AUTOOPS_ERP_DB_PASSWORD", "AUTOOPS_MIGRATION_DB_PASSWORD", "Erp__ReadToken",
-                    "Erp__IngestToken", "Erp__ExecuteToken"):
-            text = text.replace(self.environment[key], "[redacted]")
+        for key, secret in self.environment.items():
+            if secret and ((key.startswith("AUTOOPS_") and key.endswith("_DB_PASSWORD"))
+                           or key in {"Erp__ReadToken", "Erp__IngestToken", "Erp__ExecuteToken"}):
+                text = text.replace(secret, "[redacted]")
         return text
 
     def stop_api(self) -> None:
@@ -213,7 +218,7 @@ def receipt(order_id: str, number: str) -> bytes:
     <E1MBXYI SEGMENT="1"><MATNR>ITEM-TEST</MATNR><BWART>101</BWART><MENGE>100</MENGE><MEINS>EA</MEINS>
       <EBELN>{order_id}</EBELN><EBELP>0010</EBELP></E1MBXYI>
   </IDOC>
-</WMMBID02>""".encode("utf-8")
+</WMMBID02>""".encode()
 
 
 class ErpIntegrationTests(unittest.TestCase):

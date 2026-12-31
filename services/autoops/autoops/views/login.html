@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Sign in | AutoOps{% endblock %}
+{% block content %}
+<section class="signin panel" aria-labelledby="title">
+  <h1 id="title">Sign in</h1>
+  <form action="/login" method="post" class="stack">
+    <label>Account ID<input name="user" autocomplete="username" maxlength="64" required autofocus></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+    <button type="submit">Sign in</button>
+  </form>
+</section>
+{% endblock %}

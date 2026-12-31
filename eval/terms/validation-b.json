@@ -1,0 +1,380 @@
+[
+  {
+    "id": "VB-01",
+    "text": "Goods received more than 4 business days after the due date carry a 3% credit on their price.",
+    "terms": null,
+    "reason": "business_days"
+  },
+  {
+    "id": "VB-02",
+    "text": "Goods more than 9 days overdue earn a credit of 3% of their price, provided the buyer has paid all earlier invoices on time.",
+    "terms": null,
+    "reason": "conditional"
+  },
+  {
+    "id": "VB-03",
+    "text": "Ten days of lateness are tolerated on every delivery date. If this tolerance is exceeded, the price of the goods affected is lowered by 1.75%. Storage charges under section 22 are not affected.",
+    "terms": {
+      "grace_days": 10,
+      "credit_pct": "1.75"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-04",
+    "text": "Vendor gets one day of slack. Two days late or more = 4% off the late items. VAT at 20% is added after the deduction.",
+    "terms": {
+      "grace_days": 1,
+      "credit_pct": "4"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-05",
+    "text": "Delivery a fortnight or more after the agreed date: 3.25% credit on the goods concerned. Delivery sooner than that: no credit.",
+    "terms": {
+      "grace_days": 13,
+      "credit_pct": "3.25"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-06",
+    "text": "Delivery not later than 25 days after the due date satisfies this contract. If delivery is later, the price of the late goods is reduced by thirteen per cent (13%). Sales tax of 8.25% is calculated on the reduced price.",
+    "terms": {
+      "grace_days": 25,
+      "credit_pct": "13"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-07",
+    "text": "Delay is measured in working days, so Saturdays, Sundays and public holidays are left out. Once it passes 6 such days, the seller credits 2.5% of the price of the late goods.",
+    "terms": null,
+    "reason": "business_days"
+  },
+  {
+    "id": "VB-08",
+    "text": "Clause 14 (Delay). Where the interval between the Due Date and actual delivery exceeds 3 days, the price of the delayed Goods is abated by 8%.",
+    "terms": {
+      "grace_days": 3,
+      "credit_pct": "8"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-09",
+    "text": "The Customer bears the first seventeen days of any delay without compensation. From day eighteen of the delay the Customer is compensated by a flat price reduction of 11% on the delayed items, which does not grow with time.",
+    "terms": {
+      "grace_days": 17,
+      "credit_pct": "11"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-10",
+    "text": "Should goods reach our warehouse 12 days late or later, we will deduct 6.5% from their price when we settle the invoice. Our payment term is 60 days.",
+    "terms": {
+      "grace_days": 11,
+      "credit_pct": "6.5"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-11",
+    "text": "The Supplier's liability for late delivery is limited to a single price reduction of 5.5% on the delayed Products. This reduction is due where delivery occurs more than two (2) calendar days after the agreed delivery date. Visible damage must be reported within 14 days of receipt.",
+    "terms": {
+      "grace_days": 2,
+      "credit_pct": "5.5"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-12",
+    "text": "A 4% credit on the price of late goods is due when delivery is more than 6 days late and the delay was caused by the supplier's own negligence.",
+    "terms": null,
+    "reason": "conditional"
+  },
+  {
+    "id": "VB-13",
+    "text": "Each delivery arriving more than 3 days after its due date entitles the customer to a one-time credit of $250, whatever the value of the goods.",
+    "terms": null,
+    "reason": "fixed_amount"
+  },
+  {
+    "id": "VB-14",
+    "text": "If we are over ten days late with your goods, we will take 75 dollars off their price. A 2% discount also applies to invoices paid within 15 days.",
+    "terms": null,
+    "reason": "fixed_amount"
+  },
+  {
+    "id": "VB-15",
+    "text": "Where goods are delivered more than 3 days late, the supplier credits the buyer with 15% of the freight charge for that shipment.",
+    "terms": null,
+    "reason": "other_basis"
+  },
+  {
+    "id": "VB-16",
+    "text": "Goods received no later than the day after the agreed date count as on time. Anything received later than that earns the customer three quarters of one percent back on the price of the goods concerned.",
+    "terms": {
+      "grace_days": 1,
+      "credit_pct": "0.75"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-17",
+    "text": "As from the first day of delay, the delayed consignment shall be invoiced at 90% of its agreed price. The reduction does not increase if the delay continues.",
+    "terms": {
+      "grace_days": 0,
+      "credit_pct": "10"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-18",
+    "text": "Vendor shall issue a credit memo for 0.4% of the price of any item delivered after the 15th day following its due date. The warranty on every item runs for 24 months.",
+    "terms": {
+      "grace_days": 15,
+      "credit_pct": "0.4"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-19",
+    "text": "LATE = anything received after the due date on this PO. Late items: 25 basis points off the price of those items, one time. Terms net 45.",
+    "terms": {
+      "grace_days": 0,
+      "credit_pct": "0.25"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-20",
+    "text": "Delivery dates are estimates only. Goods arriving after the estimated date, including those more than 10 days late, remain payable at 100% of their price.",
+    "terms": null,
+    "reason": "no_credit"
+  },
+  {
+    "id": "VB-21",
+    "text": "Deliveries that are five or more days behind schedule will be credited at 6% of the price of the goods in that delivery. Either party may end this agreement on 60 days' written notice.",
+    "terms": {
+      "grace_days": 4,
+      "credit_pct": "6"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-22",
+    "text": "We don't do grace periods. If your parts miss the promised date, we take 7% off what you pay for them.",
+    "terms": {
+      "grace_days": 0,
+      "credit_pct": "7"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-23",
+    "text": "3 days float after due date. Past that, supplier knocks 3% off the price of whatever came late.",
+    "terms": {
+      "grace_days": 3,
+      "credit_pct": "3"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-24",
+    "text": "If any item is more than 5 days late, the buyer receives a credit of 2% of the total order value, including items that arrived on time.",
+    "terms": null,
+    "reason": "other_basis"
+  },
+  {
+    "id": "VB-25",
+    "text": "The buyer will accept goods up to a week late at full price. Goods arriving later than that are paid for at 95.5% of their price.",
+    "terms": {
+      "grace_days": 7,
+      "credit_pct": "4.5"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-26",
+    "text": "\"On-time delivery\" means delivery on or before the fifth day following the Scheduled Date. Goods not delivered on time shall be subject to a deduction of twelve percent (12%) from their price.",
+    "terms": {
+      "grace_days": 5,
+      "credit_pct": "12"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-27",
+    "text": "The price of delayed goods drops by 1% per week or part of a week that delivery is overdue, up to a ceiling of 10%.",
+    "terms": null,
+    "reason": "accrual"
+  },
+  {
+    "id": "VB-28",
+    "text": "Late by more than two weeks (14 days)? Then 2.75% comes off the price of whatever arrived late.",
+    "terms": {
+      "grace_days": 14,
+      "credit_pct": "2.75"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-29",
+    "text": "Up to and including the fourth day after the scheduled date, delivery is treated as punctual. Thereafter the seller grants a rebate of one half of one per cent on the price of the goods delivered late, whatever the length of the delay.",
+    "terms": {
+      "grace_days": 4,
+      "credit_pct": "0.5"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-30",
+    "text": "Time of delivery is of the essence. Should any Goods be delivered after the Delivery Date, even by a single day, the Buyer shall be entitled to a credit equal to two and one-half percent (2.5%) of the price of those Goods.",
+    "terms": {
+      "grace_days": 0,
+      "credit_pct": "2.5"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-31",
+    "text": "The parties agree that delay of up to 12 days (inclusive) shall give rise to no remedy. For any longer delay, the Seller shall credit the Buyer with nine percent of the price of the Goods so delayed, such credit being payable once only.",
+    "terms": {
+      "grace_days": 12,
+      "credit_pct": "9"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-32",
+    "text": "If a shipment turns up on the third day after it was due, or any time after that, take one and a half percent off its price.",
+    "terms": {
+      "grace_days": 2,
+      "credit_pct": "1.5"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-33",
+    "text": "As your supplier, we promise never to be more than five days late. When we break that promise, you get 2% of the price of the late goods back as a credit note.",
+    "terms": {
+      "grace_days": 5,
+      "credit_pct": "2"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-34",
+    "text": "The Buyer's only remedy for delivery more than 14 days late is to cancel the undelivered Goods. No credit or deduction from the price is due for delay. Invoices paid within 10 days earn a 1% discount.",
+    "terms": null,
+    "reason": "no_credit"
+  },
+  {
+    "id": "VB-35",
+    "text": "For a delay exceeding one week the Buyer receives a credit of three percent of the price of the late Goods. If the delay exceeds one month, that credit is five percent instead.",
+    "terms": null,
+    "reason": "tiered"
+  },
+  {
+    "id": "VB-36",
+    "text": "Purchaser shall receive a one percent (1%) credit against the price of any Goods delivered more than one week after the date fixed for delivery. Invoices are payable within thirty (30) days, with a 2% discount if paid within ten (10).",
+    "terms": {
+      "grace_days": 7,
+      "credit_pct": "1"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-37",
+    "text": "A delay of less than seven days has no price effect. At seven days or longer, the price of the late goods is cut by 3.5%.",
+    "terms": {
+      "grace_days": 6,
+      "credit_pct": "3.5"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-38",
+    "text": "No tolerance is allowed on the confirmed delivery date. For items that arrive after it, the purchaser will pay 98.8% of their price and no more.",
+    "terms": {
+      "grace_days": 0,
+      "credit_pct": "1.2"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-39",
+    "text": "Goods 4 to 10 days late: 2% off their price. Goods 11 or more days late: 6% off their price.",
+    "terms": null,
+    "reason": "tiered"
+  },
+  {
+    "id": "VB-40",
+    "text": "The price of overdue goods falls by 15 percent once they are more than 20 days overdue. The percentage stays the same however long the wait.",
+    "terms": {
+      "grace_days": 20,
+      "credit_pct": "15"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-41",
+    "text": "If goods arrive after the grace period stated in the supplier's quotation has ended, the supplier credits 2% of the price of those goods.",
+    "terms": null,
+    "reason": "missing_value"
+  },
+  {
+    "id": "VB-42",
+    "text": "Goods delivered more than 5 days late earn a credit on their price at the percentage shown in Schedule C.",
+    "terms": null,
+    "reason": "missing_value"
+  },
+  {
+    "id": "VB-43",
+    "text": "If goods are more than 7 days late, the seller may, at its sole option, offer the buyer a credit of up to 5% of their price.",
+    "terms": null,
+    "reason": "discretionary"
+  },
+  {
+    "id": "VB-44",
+    "text": "Where goods arrive more than 5 days late, the supplier credits 0.5% of their price for every further day until delivery.",
+    "terms": null,
+    "reason": "accrual"
+  },
+  {
+    "id": "VB-45",
+    "text": "For deliveries over 8 days late, the parties will discuss a price reduction on the late goods, with 4% as a suggested starting point. No reduction applies until both sides have signed an agreement on it.",
+    "terms": null,
+    "reason": "discretionary"
+  },
+  {
+    "id": "VB-46",
+    "text": "From the tenth day of delay, five per cent of the price of the delayed goods ceases to be payable. Weekends and public holidays count as days.",
+    "terms": {
+      "grace_days": 9,
+      "credit_pct": "5"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-47",
+    "text": "Lateness is counted in calendar days, with the day after the due date as day 1. A count of nine or higher triggers a flat 2.25% credit on the late goods; a count of eight or lower triggers nothing.",
+    "terms": {
+      "grace_days": 8,
+      "credit_pct": "2.25"
+    },
+    "reason": null
+  },
+  {
+    "id": "VB-48",
+    "text": "A three-week grace period follows each delivery date. When goods are delivered after the grace period has run out, the manufacturer refunds 8.5% of the price paid for those goods.",
+    "terms": {
+      "grace_days": 21,
+      "credit_pct": "8.5"
+    },
+    "reason": null
+  }
+]
