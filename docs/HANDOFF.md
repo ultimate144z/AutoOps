@@ -58,7 +58,7 @@ gh pr create --base main --head autoops/local-review-release --title "Complete t
 gh pr checks --watch
 ```
 
-Wait for all checks. The `Quality and security` workflow is new and has never run on GitHub, so it is the most likely one to need a fix. When everything is green:
+Wait for all checks. When everything is green:
 
 ```powershell
 gh pr merge --merge

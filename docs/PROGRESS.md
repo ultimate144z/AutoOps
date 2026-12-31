@@ -168,3 +168,22 @@ The owner approved finishing the project, including a contract-reading job for t
 - The owner tries the console and publishes with the commands in the [handoff](HANDOFF.md).
 - The owner asked for the standalone interactive HTML walkthrough before testing and approving the project, so it was built first. It is a private study aid in the ignored `.local` folder and is not part of the publishable files. Its matching rules agree with the Python matcher and routing on 1,800 input combinations, and its late-delivery sums agree on 25,520.
 - The owner works through the walkthrough, then tries the local demo and approves or returns the project.
+
+## 2026-12-31 · First GitHub run and two CI fixes
+
+The owner opened the release pull request. The unit checks passed. The ERP workflow failed, and GitHub rejected the quality workflow file.
+
+### Causes and fixes
+
+- Ubuntu's PostgreSQL package puts a Unix socket in `/var/run/postgresql`, which an ordinary account cannot write to, so the native test database did not start. The tests only use TCP, so the launcher now turns the socket off. The failure was reproduced locally with Ubuntu 24.04 and its PostgreSQL 16 package.
+- A step in `quality.yml` had an unquoted `:all: `, which is not valid YAML. The step now uses a folded block, and a unit test parses every workflow file.
+- A failed database start now prints the server log. The first GitHub log did not contain the reason.
+
+### Verified
+
+- Every step of the three workflows was run on a fresh Linux clone with the fixes and passed: 130 unit tests, 13 ERP tests, 9 approval tests, 8 case tests, both gates, the demo smoke test, lint, types, the secret scan, and the Python and .NET audits. The ERP tests used a native database there, while GitHub uses Docker Compose for that step.
+- The same unit, ERP, approval, case, and smoke tests passed on Windows.
+
+### Next
+
+- The owner pushes the fixes and merges when the GitHub checks pass.
