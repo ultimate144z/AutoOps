@@ -76,8 +76,11 @@ class ErpServer:
                 stdout=log, stderr=subprocess.STDOUT, timeout=45,
             )
         if result.returncode:
-            details = self.redact(log_path.read_text(encoding="utf-8", errors="replace"))
-            raise RuntimeError(f"Native PostgreSQL command {program} failed.\n{details[-2500:]}")
+            details = log_path.read_text(encoding="utf-8", errors="replace")
+            server_log = self.directory / "postgres-server.log"
+            if program == "pg_ctl" and server_log.is_file():
+                details += server_log.read_text(encoding="utf-8", errors="replace")
+            raise RuntimeError(f"Native PostgreSQL command {program} failed.\n{self.redact(details)[-2500:]}")
 
     def start_native(self) -> int:
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
@@ -95,7 +98,8 @@ class ErpServer:
         self.run_native(
             "pg_ctl", "start", "-D", str(self.data_directory), "-w", "-t", "25",
             "-l", str(self.directory / "postgres-server.log"),
-            "-o", f"-h 127.0.0.1 -p {db_port} -c shared_buffers=24MB -c max_connections=20",
+            # Ubuntu's build puts a Unix socket in a system folder that other accounts cannot write to. Only TCP is used.
+            "-o", f"-h 127.0.0.1 -p {db_port} -c unix_socket_directories= -c shared_buffers=24MB -c max_connections=20",
         )
         self.environment.update({
             "PGHOST": "127.0.0.1", "PGPORT": str(db_port), "PGUSER": "autoops_migrator",
