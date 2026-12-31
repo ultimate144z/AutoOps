@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Invoice cases | AutoOps{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>Invoice cases</h1><a class="button secondary" href="/">Refresh</a></div>
+{% if can_write %}
+<form action="/ui/cases" method="post" class="intake panel" aria-labelledby="new-case">
+  <h2 id="new-case">Assess an invoice</h2>
+  <input name="csrf" type="hidden" value="{{ user.csrf }}">
+  <label>Invoice ID<input name="invoice_id" required maxlength="64" placeholder="INV-1042"></label>
+  <label>Assessment date<input name="as_of" type="date" value="{{ business_date }}" readonly></label>
+  <button type="submit">Start assessment</button>
+</form>
+{% endif %}
+<div class="panel table-wrap">
+  <table>
+    <thead><tr><th scope="col">Invoice</th><th scope="col">Vendor</th><th scope="col">Status</th><th scope="col">Assessment date</th><th scope="col">Invoice total</th></tr></thead>
+    <tbody>
+    {% for case in cases %}
+      {% set summary = (case.record or {}).get('summary', {}) %}
+      <tr><th scope="row"><a href="/ui/cases/{{ case.case_id }}">{{ case.invoice_id }}</a></th>
+        <td>{{ summary.get('vendor_id', '—') }}</td>
+        <td><span class="status" data-state="{{ case.current_status }}">{{ case.current_status|label(title=true) }}</span></td>
+        <td>{{ case.as_of }}</td>
+        <td class="amount">{% if summary %}{{ summary.currency }} {{ summary.total }}{% else %}—{% endif %}</td></tr>
+    {% else %}
+      <tr><td class="empty" colspan="5">No cases have been submitted.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
