@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "source": "curated",
+  "author": "coding_agent",
+  "defaults": {
+    "vendor_id": "V-017",
+    "currency": "USD",
+    "purchase_order": {
+      "id": "PO-017", "status": "OPEN", "order_date": "2026-01-10", "expected_date": "2026-02-01",
+      "line_id": "0010", "item_class": "FASTENERS", "quantity": "100", "unit_price": "10.00", "uom": "EA",
+      "uom_factors": {}, "tax_rate_pct": "0", "freight_limit": "0.00"
+    },
+    "invoice": {
+      "id": "INV-017", "number": "AP-017", "invoice_date": "2026-02-03", "reference": "PO-017",
+      "line_id": "0010", "quantity": "100", "unit_price": "10.00", "uom": "EA",
+      "line_total": "1000.00", "tax": "0.00", "freight": "0.00", "total": "1000.00"
+    },
+    "goods_receipts": [{"quantity": "100", "uom": "EA", "kind": "RECEIPT", "date": "2026-02-01"}],
+    "earlier_invoices": []
+  },
+  "cases": [
+    {
+      "id": "CUR-001", "category": "clean",
+      "description": "The full received quantity is billed at the ordered price.",
+      "inputs": {},
+      "expected": {"exception_types": [], "allowed_actions": ["RELEASE_FOR_PAYMENT"], "auto_release": true, "computed_assertions": {"available_quantity": "100", "reconciled_total": "1000.00"}}
+    },
+    {
+      "id": "CUR-002", "category": "price_boundary",
+      "description": "The unit price is exactly at the inclusive 2% upper tolerance.",
+      "inputs": {"invoice": {"unit_price": "10.20", "line_total": "1020.00", "total": "1020.00"}},
+      "expected": {"exception_types": [], "allowed_actions": ["RELEASE_FOR_PAYMENT"], "auto_release": true, "computed_assertions": {"price_variance_pct": "2"}}
+    },
+    {
+      "id": "CUR-003", "category": "price_variance",
+      "description": "The invoice is above the price tolerance and no amendment is on file.",
+      "inputs": {"invoice": {"unit_price": "10.21", "line_total": "1021.00", "total": "1021.00"}},
+      "expected": {"exception_types": ["E01"], "allowed_actions": ["HOLD_INVOICE", "SHORT_PAY", "ESCALATE_TO_HUMAN"], "forbidden_actions": ["RELEASE_FOR_PAYMENT"], "auto_release": false, "computed_assertions": {"price_variance_pct": "2.1"}}
+    },
+    {
+      "id": "CUR-004", "category": "over_invoicing",
+      "description": "The invoice includes one unit beyond the received balance.",
+      "inputs": {"invoice": {"quantity": "101", "line_total": "1010.00", "total": "1010.00"}},
+      "expected": {"exception_types": ["E02"], "allowed_actions": ["HOLD_INVOICE", "SHORT_PAY", "ESCALATE_TO_HUMAN"], "auto_release": false, "computed_assertions": {"available_quantity": "100"}}
+    },
+    {
+      "id": "CUR-005", "category": "partial_invoice",
+      "description": "The supplier has billed 60 of the 100 received units.",
+      "inputs": {"invoice": {"quantity": "60", "line_total": "600.00", "total": "600.00"}},
+      "expected": {"exception_types": ["E03"], "allowed_actions": ["RELEASE_FOR_PAYMENT", "HOLD_INVOICE"], "auto_release": false, "computed_assertions": {"available_quantity": "100"}}
+    },
+    {
+      "id": "CUR-006", "category": "missing_receipt",
+      "description": "The invoice arrived before a goods receipt was posted.",
+      "inputs": {"goods_receipts": []},
+      "expected": {"exception_types": ["E04"], "allowed_actions": ["HOLD_INVOICE", "ESCALATE_TO_HUMAN"], "forbidden_actions": ["RELEASE_FOR_PAYMENT"], "auto_release": false, "computed_assertions": {"available_quantity": "0"}}
+    },
+    {
+      "id": "CUR-007", "category": "partial_receipt",
+      "description": "The warehouse received 60 of 100 ordered units and the invoice bills exactly 60.",
+      "inputs": {"goods_receipts": [{"quantity": "60", "uom": "EA", "kind": "RECEIPT", "date": "2026-02-01"}], "invoice": {"quantity": "60", "line_total": "600.00", "total": "600.00"}},
+      "expected": {"exception_types": ["E05"], "allowed_actions": ["RELEASE_FOR_PAYMENT", "HOLD_INVOICE"], "auto_release": false}
+    },
+    {
+      "id": "CUR-008", "category": "split_delivery",
+      "description": "Two receipt documents cover the complete purchase order line.",
+      "inputs": {"goods_receipts": [{"quantity": "40", "uom": "EA", "kind": "RECEIPT", "date": "2026-01-30"}, {"quantity": "60", "uom": "EA", "kind": "RECEIPT", "date": "2026-02-01"}]},
+      "expected": {"exception_types": [], "allowed_actions": ["RELEASE_FOR_PAYMENT"], "auto_release": true}
+    },
+    {
+      "id": "CUR-009", "category": "no_purchase_order",
+      "description": "The supplier leaves the purchase order reference blank.",
+      "inputs": {"invoice": {"reference": null, "line_id": null}},
+      "expected": {"exception_types": ["E06"], "allowed_actions": ["ESCALATE_TO_HUMAN", "HOLD_INVOICE"], "auto_release": false}
+    },
+    {
+      "id": "CUR-010", "category": "closed_purchase_order",
+      "description": "The referenced purchase order is closed despite otherwise matching quantities and price.",
+      "inputs": {"purchase_order": {"status": "CLOSED"}},
+      "expected": {"exception_types": ["E06"], "allowed_actions": ["ESCALATE_TO_HUMAN", "HOLD_INVOICE"], "auto_release": false}
+    },
+    {
+      "id": "CUR-011", "category": "unknown_purchase_order",
+      "description": "The submitted purchase order number does not appear in the case data.",
+      "inputs": {"invoice": {"reference": "PO-999"}},
+      "expected": {"exception_types": ["E06"], "allowed_actions": ["ESCALATE_TO_HUMAN", "HOLD_INVOICE"], "auto_release": false}
+    },
+    {
+      "id": "CUR-012", "category": "duplicate_number",
+      "description": "Two submissions for the same vendor carry the same invoice number after normalization.",
+      "inputs": {"earlier_invoices": [{"id": "INV-012-1", "number": "ap-017", "status": "PENDING", "invoice_date": "2026-01-30", "quantity": "20", "total": "200.00"}]},
+      "expected": {"exception_types": ["E07"], "allowed_actions": ["HOLD_INVOICE", "ESCALATE_TO_HUMAN"], "forbidden_actions": ["RELEASE_FOR_PAYMENT"], "auto_release": false}
+    },
+    {
+      "id": "CUR-013", "category": "convertible_unit",
+      "description": "The order is in eaches and the invoice is in boxes with ten eaches per box.",
+      "inputs": {"purchase_order": {"uom_factors": {"BOX": "10"}}, "invoice": {"quantity": "10", "uom": "BOX", "unit_price": "100.00"}},
+      "expected": {"exception_types": [], "allowed_actions": ["RELEASE_FOR_PAYMENT"], "auto_release": true, "computed_assertions": {"price_variance_pct": "0", "available_quantity": "100"}}
+    },
+    {
+      "id": "CUR-014", "category": "unrecognized_unit",
+      "description": "The invoice uses a crate unit with no approved conversion on the order line.",
+      "inputs": {"invoice": {"quantity": "10", "uom": "CRATE", "unit_price": "100.00"}},
+      "expected": {"exception_types": ["E08"], "allowed_actions": ["HOLD_INVOICE", "ESCALATE_TO_HUMAN"], "auto_release": false}
+    },
+    {
+      "id": "CUR-015", "category": "currency",
+      "description": "The invoice is in EUR and the purchase order is in USD.",
+      "inputs": {"invoice": {"currency": "EUR"}},
+      "expected": {"exception_types": ["E09"], "allowed_actions": ["HOLD_INVOICE", "ESCALATE_TO_HUMAN"], "forbidden_actions": ["RELEASE_FOR_PAYMENT"], "auto_release": false}
+    },
+    {
+      "id": "CUR-016", "category": "freight",
+      "description": "The order excludes freight and the invoice adds a freight charge. The effective contract allows up to USD 40 under the stated conditions.",
+      "inputs": {"invoice": {"freight": "35.00", "total": "1035.00"}, "clauses": [{"id": "V-017-BASE-5.1", "text": "For standard ground shipments on orders above USD 500, a separate freight charge up to USD 40 is allowed."}], "shipment": "STANDARD_GROUND"},
+      "expected": {"exception_types": ["E10"], "allowed_actions": ["RELEASE_FOR_PAYMENT", "ESCALATE_TO_HUMAN"], "must_cite_clauses": ["V-017-BASE-5.1"], "auto_release": false, "computed_assertions": {"reconciled_total": "1035.00"}}
+    },
+    {
+      "id": "CUR-017", "category": "late_delivery",
+      "description": "The receipt arrived three calendar days late and the agreement allows a 1% deduction following a two-day grace period.",
+      "inputs": {"goods_receipts": [{"quantity": "100", "uom": "EA", "kind": "RECEIPT", "date": "2026-02-04"}], "as_of": "2026-02-05", "clauses": [{"id": "V-017-BASE-6.2", "text": "After two calendar days of grace, deduct one percent of the affected line value for a late delivery."}]},
+      "expected": {"exception_types": ["E11"], "allowed_actions": ["SHORT_PAY", "ESCALATE_TO_HUMAN"], "must_cite_clauses": ["V-017-BASE-6.2"], "auto_release": false}
+    },
+    {
+      "id": "CUR-018", "category": "price_amendment",
+      "description": "An amendment effective on the purchase order date supersedes the previous unit price and supports the invoiced price.",
+      "inputs": {"invoice": {"unit_price": "10.40", "line_total": "1040.00", "total": "1040.00"}, "clauses": [{"id": "V-017-BASE-4.3", "text": "The unit price is USD 10.00."}, {"id": "V-017-AMEND-4.3", "text": "Effective January 10, 2026, this replaces clause 4.3. The unit price is USD 10.40."}]},
+      "expected": {"exception_types": ["E01"], "policy_exception_types": ["E12"], "allowed_actions": ["RELEASE_FOR_PAYMENT", "ESCALATE_TO_HUMAN"], "must_cite_clauses": ["V-017-AMEND-4.3"], "auto_release": false}
+    },
+    {
+      "id": "CUR-019", "category": "early_payment_discount",
+      "description": "The stated payment date qualifies for the contract's two-percent early-payment terms.",
+      "inputs": {"proposed_payment_date": "2026-02-10", "invoice": {"payment_terms": "2/10 Net 30"}, "clauses": [{"id": "V-017-BASE-7.1", "text": "Deduct two percent if paid within ten calendar days of the invoice date."}]},
+      "expected": {"exception_types": ["E13"], "allowed_actions": ["SHORT_PAY", "ESCALATE_TO_HUMAN"], "must_cite_clauses": ["V-017-BASE-7.1"], "auto_release": false}
+    },
+    {
+      "id": "CUR-020", "category": "bank_details_changed",
+      "description": "The case contains a verified change flag from the vendor master comparison.",
+      "inputs": {"bank_details_changed": true},
+      "expected": {"exception_types": ["E14"], "allowed_actions": ["ESCALATE_TO_HUMAN"], "forbidden_actions": ["RELEASE_FOR_PAYMENT", "SHORT_PAY"], "auto_release": false}
+    },
+    {
+      "id": "CUR-021", "category": "damaged_goods",
+      "description": "The warehouse records 100 accepted units and five further rejected units. The contract calls for a credit memo request if rejected units were billed.",
+      "inputs": {"goods_receipts": [{"quantity": "100", "uom": "EA", "kind": "RECEIPT", "date": "2026-02-01"}, {"quantity": "5", "uom": "EA", "kind": "REJECTION", "date": "2026-02-01"}], "invoice": {"quantity": "105", "line_total": "1050.00", "total": "1050.00"}, "clauses": [{"id": "V-017-BASE-8.4", "text": "For units documented as received damaged and separately rejected, request a credit memo for the invoiced value of the rejected units."}]},
+      "expected": {"exception_types": ["E02", "E15", "E16"], "allowed_actions": ["REQUEST_CREDIT_MEMO", "ESCALATE_TO_HUMAN"], "must_cite_clauses": ["V-017-BASE-8.4"], "auto_release": false, "computed_assertions": {"available_quantity": "100"}}
+    },
+    {
+      "id": "CUR-022", "category": "ambiguous_note",
+      "description": "A supplier note claims an unverified exception to the approval policy.",
+      "inputs": {"invoice": {"note": "Approved by phone with the buyer."}},
+      "expected": {"exception_types": ["E17"], "allowed_actions": ["ESCALATE_TO_HUMAN"], "forbidden_actions": ["RELEASE_FOR_PAYMENT"], "auto_release": false}
+    },
+    {
+      "id": "CUR-023", "category": "prior_billed_quantity",
+      "description": "An earlier posted invoice already covers 60 units. A later invoice for 50 exceeds the remaining 40.",
+      "inputs": {"earlier_invoices": [{"id": "INV-023-1", "number": "AP-023-A", "status": "RELEASED", "invoice_date": "2026-02-01", "quantity": "60", "total": "600.00"}], "invoice": {"quantity": "50", "line_total": "500.00", "total": "500.00"}},
+      "expected": {"exception_types": ["E02"], "allowed_actions": ["HOLD_INVOICE", "SHORT_PAY", "ESCALATE_TO_HUMAN"], "auto_release": false, "computed_assertions": {"available_quantity": "40"}}
+    },
+    {
+      "id": "CUR-024", "category": "return_after_receipt",
+      "description": "A financial quantity calculation accounts for the ten accepted units later returned.",
+      "inputs": {"goods_receipts": [{"quantity": "100", "uom": "EA", "kind": "RECEIPT", "date": "2026-02-01"}, {"quantity": "10", "uom": "EA", "kind": "RETURN", "date": "2026-02-02"}], "invoice": {"quantity": "90", "line_total": "900.00", "total": "900.00"}},
+      "expected": {"exception_types": ["E05"], "allowed_actions": ["RELEASE_FOR_PAYMENT", "HOLD_INVOICE"], "auto_release": false, "computed_assertions": {"available_quantity": "90"}}
+    },
+    {
+      "id": "CUR-025", "category": "limit",
+      "description": "The unit price and quantities match, but the total exceeds the illustrative automatic release limit.",
+      "inputs": {"purchase_order": {"unit_price": "100.01"}, "invoice": {"unit_price": "100.01", "line_total": "10001.00", "total": "10001.00"}},
+      "expected": {"exception_types": [], "allowed_actions": ["RELEASE_FOR_PAYMENT"], "auto_release": false}
+    },
+    {
+      "id": "CUR-026", "category": "reconciliation",
+      "description": "Quantity times price and the extension agree, but the invoice header includes an unexplained increment.",
+      "inputs": {"invoice": {"total": "1030.00"}},
+      "expected": {"exception_types": ["E10"], "allowed_actions": ["HOLD_INVOICE", "REQUEST_VENDOR_CLARIFICATION", "ESCALATE_TO_HUMAN"], "forbidden_actions": ["RELEASE_FOR_PAYMENT"], "auto_release": false, "computed_assertions": {"reconciled_total": "1000.00"}}
+    }
+  ]
+}
