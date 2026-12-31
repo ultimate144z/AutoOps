@@ -145,9 +145,10 @@ class ErpServer:
         raise RuntimeError(f"ERP did not become ready.\n{details[-3500:]}")
 
     def redact(self, text: str) -> str:
-        for key in ("AUTOOPS_ERP_DB_PASSWORD", "AUTOOPS_MIGRATION_DB_PASSWORD", "Erp__ReadToken",
-                    "Erp__IngestToken", "Erp__ExecuteToken"):
-            text = text.replace(self.environment[key], "[redacted]")
+        for key, secret in self.environment.items():
+            if secret and ((key.startswith("AUTOOPS_") and key.endswith("_DB_PASSWORD"))
+                           or key in {"Erp__ReadToken", "Erp__IngestToken", "Erp__ExecuteToken"}):
+                text = text.replace(secret, "[redacted]")
         return text
 
     def stop_api(self) -> None:
@@ -213,7 +214,7 @@ def receipt(order_id: str, number: str) -> bytes:
     <E1MBXYI SEGMENT="1"><MATNR>ITEM-TEST</MATNR><BWART>101</BWART><MENGE>100</MENGE><MEINS>EA</MEINS>
       <EBELN>{order_id}</EBELN><EBELP>0010</EBELP></E1MBXYI>
   </IDOC>
-</WMMBID02>""".encode("utf-8")
+</WMMBID02>""".encode()
 
 
 class ErpIntegrationTests(unittest.TestCase):

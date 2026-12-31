@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 from enum import Enum
 from types import MappingProxyType
-from typing import Mapping
 
 
 ZERO = Decimal("0")
@@ -45,7 +45,7 @@ def validate_decimal(
     ):
         raise ValueError(f"Invalid {name}: expected a bounded decimal at scale {scale}")
     decimal_parts = value.as_tuple()
-    excess_places = -decimal_parts.exponent - scale
+    excess_places = -int(decimal_parts.exponent) - scale
     if excess_places > 0 and any(decimal_parts.digits[-excess_places:]):
         raise ValueError(f"Invalid {name}: expected a bounded decimal at scale {scale}")
 
