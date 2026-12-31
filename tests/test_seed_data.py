@@ -11,7 +11,7 @@ class SeedDataTests(unittest.TestCase):
         self.assertNotEqual(data, generate(41, 24)[0])
         self.assertEqual(len({case["invoice"]["id"] for case in data}), 24)
         self.assertEqual({case["invoice"]["id"] for case in data}, {row["invoice_id"] for row in labels})
-        for case, label in zip(data, labels):
+        for case, label in zip(data, labels, strict=True):
             self.assertNotIn("exception_types", case)
             invoice, order = case["invoice"], case["purchase_order"]
             invoice_line, order_line = invoice["lines"][0], order["lines"][0]

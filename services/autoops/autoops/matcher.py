@@ -175,8 +175,8 @@ def _match_line(
     rejected = ZERO
     late_days = 0
     has_receipt = False
-    for movement, factor in zip(movements, movement_factors):
-        assert factor is not None
+    for movement, factor in zip(movements, movement_factors, strict=True):
+        assert factor is not None  # noqa: S101 - narrows the type after the check above
         quantity = movement.quantity * factor
         if movement.kind == MovementKind.RECEIPT:
             has_receipt = True
@@ -189,12 +189,12 @@ def _match_line(
 
     accepted = received - returned
     reserved = sum(
-        (line.quantity * factor for line, factor in zip(reservations, history_factors) if factor is not None),
+        (line.quantity * factor for line, factor in zip(reservations, history_factors, strict=True) if factor is not None),
         ZERO,
     )
     available = max(ZERO, accepted - reserved)
     billed = sum(
-        (line.quantity * factor for line, factor in zip(invoice_lines, current_factors) if factor is not None),
+        (line.quantity * factor for line, factor in zip(invoice_lines, current_factors, strict=True) if factor is not None),
         ZERO,
     )
     if not has_receipt:
@@ -213,8 +213,8 @@ def _match_line(
 
     price_variances: list[Decimal | None] = []
     if currency == order.currency:
-        for line, factor in zip(invoice_lines, current_factors):
-            assert factor is not None
+        for line, factor in zip(invoice_lines, current_factors, strict=True):
+            assert factor is not None  # noqa: S101 - narrows the type after the check above
             expected = order_line.unit_price * factor
             variance = (line.unit_price - expected) * HUNDRED
             if expected:

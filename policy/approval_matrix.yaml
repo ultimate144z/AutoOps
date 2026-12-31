@@ -1,0 +1,5 @@
+{
+  "AP_CLERK": {"max_amount": "5000.00", "actions": ["HOLD_INVOICE", "RELEASE_FOR_PAYMENT"]},
+  "AP_MANAGER": {"max_amount": "50000.00", "actions": ["HOLD_INVOICE", "RELEASE_FOR_PAYMENT", "SHORT_PAY", "REQUEST_CREDIT_MEMO", "REJECT_INVOICE"]},
+  "CONTROLLER": {"max_amount": null, "actions": ["HOLD_INVOICE", "RELEASE_FOR_PAYMENT", "SHORT_PAY", "REQUEST_CREDIT_MEMO", "REJECT_INVOICE"]}
+}
