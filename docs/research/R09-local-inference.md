@@ -15,3 +15,33 @@ python scripts/benchmark_ollama.py --model-store '.local/ollama-portable/models'
 ```
 
 The runner defaults to five trials per curated contract case per model. Ollama can append the original registry manifest as a provenance layer when caching a model. With `--model-store`, the runner checks that the wrapper contains exactly the pinned registry manifest and verifies each configuration and layer blob before inference. It records the registry, stored, and API-reported digests. Reports are written under `eval/reports`. The run manifest and attempt journal preserve results from interrupted trials. A completed run also emits a final scorecard. Document the run, environment, and limits before using a scorecard figure in public material.
+
+## Development runs on 2026-12-31
+
+The two protocols tested the same five curated cases with five attempts per case and model. The second prompt explicitly separated proposing from authorizing, added the assessment date to the evidence, and illustrated the required escalation output. The models, case labels, and acceptance criteria stayed fixed. The second protocol is the default. Use `--protocol v1` to repeat the original instructions. [Original run data](../benchmarks/ollama-v1.json) · [Second run data](../benchmarks/ollama-v2.json)
+
+| Run | Qwen valid responses | Qwen resolved with citations | Granite valid responses | Granite resolved with citations |
+| --- | ---: | ---: | ---: | ---: |
+| Original prompt | 23/25 | 0/25 | 25/25 | 0/25 |
+| Second prompt | 25/25 | 5/25 | 25/25 | 20/25 |
+
+Granite 3.3 was the development candidate at this point. Its second-run request p95 was 1,630.8 ms. The 25 trials per model repeat five cases and were used to tune the protocol.
+
+These runs tested the first design, where the model proposed an action. That job was later removed, because a control without a model scored the same. [Evaluation](../EVALUATION.md)
+
+## Choosing a model to read contract clauses
+
+Four small models were compared on 2026-12-31 on the job that remained, quoting the words that state a late-delivery credit. All four have Apache-2.0 licences and run on a 4 GB GTX 1650. Each run used one trial per clause and 30 supported clauses out of 48. Code read the numbers from the quotes.
+
+| Model | Validation, after tuning the checks | Validation B, first look | Wrong readings | Median time |
+| --- | ---: | ---: | ---: | ---: |
+| Granite 4 Micro | 28/30 | 15/30 | 0 and 1 | 1.27 s and 1.39 s |
+| Qwen2.5 1.5B | 23/30 | 10/30 | 0 and 0 | 0.55 s and 0.56 s |
+| Qwen3 1.7B | 21/30 | 8/30 | 0 and 1 | 0.72 s and 0.76 s |
+| Granite 3.3 2B | 15/30 | 8/30 | 0 and 0 | 1.07 s and 1.16 s |
+
+Granite 4 Micro read the most clauses on both sets and was the slowest. The clause checks were still being improved, and the Granite 3.3 run on validation B used a newer version of them. [Every run, with its version digests](../benchmarks/terms-model-selection.json)
+
+The prompt was improved after this comparison, and only Granite 4 Micro was then tested on the held-out clauses. A larger or newer model may do better.
+
+Ollama's schema-constrained output made Qwen3 hang on this PC. The reader therefore uses plain JSON mode for every model, and code checks each field.

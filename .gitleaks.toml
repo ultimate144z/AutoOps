@@ -1,0 +1,13 @@
+title = "AutoOps secret scan"
+
+[extend]
+useDefault = true
+
+# Benchmark reports publish the SHA-256 digests of local model files. The exception matches those two fields only.
+# A path exception is avoided because it would skip every other check in the file.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+regexTarget = "match"
+regexes = ['''(?:api_digest|tokenizer_sha256)": "[0-9a-f]{64}"''']
